@@ -1,0 +1,65 @@
+
+
+{% extends "base.html" %}
+{%  load static %}
+{% block title %}payment{% endblock %}
+{% block content %}
+<script src="{% static 'js/jquery3_5_1.js' %}"></script>
+<style>
+    .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+    }
+
+    @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+            font-size: 3.5rem;
+        }
+
+    }
+
+@media only screen and (max-width:767px) {
+	.boxxx {
+		display:none !important;
+	}
+}
+
+</style>
+
+
+<!-- Header -->
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Nav -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+<hr class="my-4">
+<br /><br />
+<!--main body-->
+<main>
+    <h1>Checkout</h1>
+        <form action="{% url 'payment:flw_initiate_payment' %}" method="post">
+            {% csrf_token %}
+            <label for="total_amount">Total Amount:</label>
+            <input type="text" id="total_amount" name="total_amount" value="{{basket.get_total_price}}" readonly><br><br>
+            <button type="submit">Pay Now</button>
+        </form>
+</main>
+
+<!-- footer -->
+  {% include 'mainpage/navigations/footer.html' %}
+  <!-- end footer -->
+{% endblock %}
+

@@ -1,0 +1,93 @@
+
+
+{% extends "base.html" %}
+{%  load static %}
+{% block title %}payment{% endblock %}
+{% block content %}
+<script src="{% static 'js/jquery3_5_1.js' %}"></script>
+<style>
+    .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+    }
+
+    @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+            font-size: 3.5rem;
+        }
+    }
+
+    @media only screen and (max-width: 767px) {
+
+    /* Further reduce font size for small screens */
+    h5, h7, .btn, .text-end, .h6 {
+        font-size: 0.7rem !important;
+    }
+
+    .btn {
+        padding: 0.1rem 0.3rem !important;
+        font-size: 0.6rem !important;
+    }
+
+    .product-item, .product-container, .text-reset, .text-decoration-none {
+        font-size: 0.75rem !important;
+    }
+
+    .text-end {
+        font-size: 0.7rem !important;
+    }
+
+    input[type="number"] {
+        width: 40px !important;
+        font-size: 0.7rem !important;
+    }
+}
+
+</style>
+
+
+<!-- Header -->
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Nav -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+<hr class="my-4">
+<br /><br />
+<!--main body-->
+<div class="container-fluid">
+    <div class="main-wrapper login-body">
+        <div class="login-wrapper">
+            <div class="container product-container">
+                <div class="loginbox">
+                    <div class="login-right">
+                        <div class="login-right-wrap">
+                            <h1>Payment Successful</h1>
+                            <p class="account-subtitle"></p>
+                            <h1>Payment Successful</h1>
+                            <p>Thank you for your purchase.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- footer -->
+  {% include 'mainpage/navigations/footer.html' %}
+  <!-- end footer -->
+{% endblock %}
+

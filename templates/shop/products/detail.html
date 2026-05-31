@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ product.product_name }}
+{% endblock %}
+
+{% block content %}
+<script src="{% static 'js/jquery3_5_1.js' %}"></script>
+<!-- Styles -->
+<style>
+    /* Default font size for larger screens */
+    h1, p, .btn, .h6 {
+        font-size: 1rem;
+    }
+
+    /* Responsive Adjustments for Mobile and Small Screens */
+    @media (max-width: 768px) {
+        h1, p, .btn, .h6 {
+            font-size: 0.85rem;
+        }
+
+        .btn-sm {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.8rem;
+        }
+
+        input[type="number"] {
+            width: 45px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<!-- Header -->
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Navigation -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+
+<hr />
+
+<!-- Main Content -->
+<div class="container">
+    <main class="pt-5">
+        <div class="row g-3">
+            <!-- Product Image -->
+            <div class="col-md-5 col-lg-5 order-md-first bg-light text-center">
+                <img class="img-fluid mx-auto d-block" style="width: 100%; max-width: 250px;" alt="Product Image"
+                     src="{{ product.image.url }}">
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-md-7 col-lg-7 ps-md-3 ps-lg-5">
+                <h1 class="h4 mb-1">{{ product.product_name }}</h1>
+                <p class="text-muted mb-1"><span class="fw-bold">{{ product.product_type }}</span> - {{ product.name_of_manufaturer }}</p>
+                <p>{{ product.description|slice:":355" }}...</p>
+
+                <!-- Product Price and Actions -->
+                <div class="border rounded">
+                    <div class="col border-bottom">
+                        <div class="row p-2">
+                            <div class="col-5">
+                                <a class="btn btn-primary btn-sm" href="{% url 'shop:all_product_detail' product.model %}">View Detail</a>
+                            </div>
+                            <div class="col-4">Price</div>
+                            <div class="col-3 text-end">
+                                <span class="h6 fw-bold">&#x20A6;{{ product.sell_price }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="row p-2 align-items-center">
+                            <!-- Quantity Controls -->
+                            <div class="col-6 d-flex justify-content-start gap-1">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="decrease()">-</button>
+                                <input id="quantity" type="number" value="1" min="1" onchange="validateQuantity()" class="form-control form-control-sm text-center" style="width: 50px;">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="increase()">+</button>
+                            </div>
+                            <!-- Add to Basket -->
+                            <div class="col-6 text-end">
+                                <button type="button" id="add-button" value="{{ product.id }}" class="btn btn-secondary btn-sm">Add to Basket</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% include 'mainpage/navigations/footer.html' %}
+<!-- JavaScript for Adding to Basket and Quantity Control -->
+<script>
+    $(document).on("click", "#add-button", function (e) {
+        e.preventDefault();
+        $.ajax({
+            type: "POST",
+            url: "{% url 'basket:basket_add' %}",
+            data: {
+                productid: $("#add-button").val(),
+                productqty: $("#quantity").val(),
+                csrfmiddlewaretoken: "{{ csrf_token }}",
+                action: "post"
+            },
+            success: function (json) {
+                $("#basket-qty").text(json.qty);
+            },
+            error: function (xhr, errmsg, err) {
+                console.log("Error:", errmsg);
+            }
+        });
+    });
+
+    function increase() {
+        let input = document.getElementById('quantity');
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function decrease() {
+        let input = document.getElementById('quantity');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+
+    function validateQuantity() {
+        let input = document.getElementById('quantity');
+        if (parseInt(input.value) < 1 || isNaN(input.value)) {
+            input.value = 1;
+        }
+    }
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<style>
+  /* General Styling */
+  .bd-placeholder-img {
+    font-size: 1rem;
+    text-anchor: middle;
+    user-select: none;
+  }
+
+  @media (min-width: 768px) {
+    .bd-placeholder-img-lg {
+      font-size: 3rem;
+    }
+  }
+
+  /* Back to Top Button */
+  #my12Btn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    background-color: red;
+    color: white;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 4px;
+  }
+
+  #my12Btn:hover {
+    background-color: #555;
+  }
+
+  /* Responsive Styles */
+  .carousel-item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .container-fluid {
+    padding: 0 15px;
+  }
+
+  .product-image img {
+    max-width: 100%;
+    max-height: 200px;
+  }
+
+  .single-b {
+	width: 250px;
+	width: 350px;
+	background: #fff;
+	margin-right: 60px;
+	margin-top: 30px;
+	margin-bottom: 30px;
+	padding: 10px;
+	text-align: center;
+	box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+	position: relative;
+	color:rgb(55, 51, 51)
+
+}
+.single-b:last-child {
+	margin-right: 0;
+}
+.single-b .img {
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.single-b h3 {
+	margin-top: 25%;
+	margin-bottom: 5px;
+}
+.single-b p {
+	line-height: 1.9;
+}
+
+.single-b a {
+
+	color: rgb(50, 48, 48);
+	text-decoration: none;
+	border-radius: 10px;
+	padding: 5px 10px;
+	display: inline-block;
+	margin-top: 10px;
+}
+.single-b .img {
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+  /* Mobile & Small Screen Optimizations */
+  @media (max-width: 576px) {
+    .featurette-heading {
+      font-size: 1.1rem;
+    }
+
+    .lead,
+    .carousel-caption {
+      font-size: 0.85rem;
+    }
+
+    .product-image img {
+      max-height: 150px;
+    }
+
+    .btn {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+    }
+    .hideLink{
+        display:none!important;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .product-image img {
+      max-height: 180px;
+    }
+
+    .carousel-caption p {
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+    }
+  }
+</style>
+
+<!-- Header -->
+<div class="container-fluid">
+  <header>
+    <div class="row fixed-top">
+      <div class="col-12">
+        {% include 'partials/_messages.html' %}
+        {% include 'mainpage/navigations/nav2.html' %}
+      </div>
+      <div class="col-12">
+        {% include 'mainpage/navigations/nav1.html' %}
+      </div>
+    </div>
+  </header>
+</div>
+
+<button onclick="topFunction()" id="my12Btn" title="Go to top">Top</button>
+
+<!-- Main Content -->
+<main>
+  <!-- Slideshow -->
+  <div class="container-fluid mt-5">
+    <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      </div>
+      <div class="carousel-inner">
+        {% for i in "0123" %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <img src="{% static 'Images/slideDisplay/' %}{{ forloop.counter }}.png" alt="Slide {{ forloop.counter }}">
+          </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+<!-- Featured Start -->
+  <div class="container-fluid pt-5">
+    <div class="row px-xl-5 pb-3">
+        <div class="col-lg-3 col-md-6 col-sm-6 pb-1">
+            <div class="d-flex align-items-center bg-light mb-4" style="padding: 30px; background-color: antiquewhite !important;">
+                <h1 class="fa fa-check text-primary m-0 mr-3"></h1>
+                <h5 class="font-weight-semi-bold m-0">Quality Product</h5>
+            </div>
+        </div>
+         <div class="col-lg-3 col-md-6 col-sm-6 pb-1">
+            <div class="d-flex align-items-center bg-light mb-4" style="padding: 30px; background-color: rgb(218, 189, 151) !important;">
+                <div class="m-0 mr-2"><svg fill="blue" height="40px" width="40px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26.769 26.769" xml:space="preserve" stroke="blue"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M17.601,12.297c0.556-0.371,1.212-0.529,1.854-0.457l7.314-7.316l-4.096-4.096l-7.315,7.316 c0.074,0.65-0.09,1.314-0.476,1.877L17.601,12.297z"></path> <polygon points="4.842,21.207 4.577,20.942 3.19,22.063 0.854,25.744 1.452,26.342 5.136,24.006 6.256,22.623 5.99,22.354 10.642,17.701 9.486,16.561 "></polygon> <path d="M11.204,8.307c0.537-1.92,0.05-4.066-1.457-5.576C8.245,1.235,6.124,0.744,4.215,1.262l3.233,3.232L6.6,7.66L3.43,8.508 l-3.232-3.23c-0.516,1.908-0.026,4.029,1.473,5.529c1.571,1.572,3.835,2.033,5.815,1.389l0.018,0.018l13.299,13.299 c0.526,0.525,1.216,0.791,1.905,0.791c0.69,0,1.378-0.266,1.906-0.791c1.051-1.049,1.051-2.754,0-3.811L11.204,8.307z M22.94,25.061c-0.566,0-1.025-0.461-1.025-1.029c0-0.57,0.459-1.029,1.025-1.029c0.57,0,1.031,0.459,1.031,1.029 C23.972,24.6,23.511,25.061,22.94,25.061z"></path> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> </g> </g></svg></div>
+                <i class="fa-regular fa-screwdriver-wrench"></i>
+                <h5 class="font-weight-semi-bold m-0">Design & maintenance</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 pb-1">
+            <div class="d-flex align-items-center bg-light mb-4" style="padding: 30px; background-color: antiquewhite !important;">
+                <h1 class="fa fa-shipping-fast text-primary m-0 mr-2"></h1>
+                <h5 class="font-weight-semi-bold m-0">Shipping & Logistic</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 pb-1">
+            <div class="d-flex align-items-center bg-light mb-4" style="padding: 30px; background-color: rgb(218, 189, 151) !important;">
+                <h1 class="fa fa-phone-volume text-primary m-0 mr-3"></h1>
+                <h5 class="font-weight-semi-bold m-0">24/7 Support</h5>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- Featured End -->
+
+  <!-- Product Display -->
+  <div class="container-fluid">
+    <div class="featured-product product my-5">
+      <div class="container-fluid">
+        <div class="titlepage text-center">
+          <h2>Our Product</h2>
+        </div>
+        <div class="row product-slider-4">
+          {% for category in categories %}
+          <div class="col-lg-3">
+            <div class="single-b rounded">
+              <div class="product-image text-center">
+                <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid">
+                <a href="{{ category.get_absolute_url }}"><h4>{{ category.name|title }}</h4></a>
+                <div class="product-price text-center">
+                  <a class="btn btn-sm btn-primary" href="{{ category.get_absolute_url }}">View Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+          <a class="btn btn-outline-dark" href="{% url 'shop:product' %}">Shop More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="container-fluid">
+    <hr class="my-4">
+    <div class="row featurette">
+      <div class="titlepage text-center">
+        <h2>Our Services</h2>
+      </div>
+      <div class="col-md-7">
+        <h4 class="featurette-heading">Renewable Energy Design <span class="text-muted">Services</span></h4>
+        <p class="lead">Fiiniix Technology provides expert service in strategic planning and implementation of renewable energy solutions.</p>
+      </div>
+      <div class="col-md-5">
+        <img class="featurette-image img-fluid mx-auto" src="{% static 'Images/home_image/pexels-los-muertos-crew-8853502.jpg' %}" alt="Renewable Energy">
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="row featurette">
+      <div class="col-md-7 order-md-2">
+        <h2 class="featurette-heading">Smart System Automation and IoT <span class="text-muted"></span></h2>
+        <p class="lead">Smart home, or smart house, is an efficient, comfortable, safe,
+        convenient and environmentally-friendly living environment,
+        which is based on the residential platform, equipped with construction equipment, network communication,
+        information appliances and equipment automation, and integrating system, structure, service and management. On the basis of keeping the traditional living function, the intelligent operation is added, which gets rid of the passive mode and optimizes the life style and living environment, realizing the functions of home appliance control, lighting control, indoor and outdoor remote control, curtain automatic control, anti-theft alarm. Fiiniitech offer services in making your life easier </p>{%comment%}<p>Nowadays, with the policy promotion of smart home, plus with 5G, ARTIFICIAL intelligence AI, Internet of Things and other new technologies,
+        smart home is bound to usher in a new round of technological iteration, presenting a new form.For example, the smart home can automatically calculate how far you are from home, and then it will automatically help you turn on your air conditioner in the home according to the default mode, and realize what you want directly when you open the door at home by default. There is no need to operate it by yourself. It is fully automated smart and fast.When you wake up, the curtains will also open automatically, including playing relaxing music and the news of the day.Closing the door while the car starts itself,
+        then walking slowly from your garage to your front door so you can drive to work would be a leap forward for 5G construction.Smart meter can be recharged, read, operated and analysis remotely. The owner can also lock the door when the bill is highly delayed. # Every home can be powered by IVY. Click for more smart meters.
+            Details</p>{%endcomment%}
+        <p><a class="btn btn-lg btn-primary" href="{% url 'mainpage:all_service' %}">Learn more</a></p>
+      </div>
+      <div class="col-md-5 order-md-1">
+        <img class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto contain"
+          alt="Responsive image" style="width:200;height:200"
+          src="{% static 'Images/home_image/smarthome.jpg' %}" />
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading">Electrical Installation and House Wiring<span class="text-muted"></span></h2>
+        <p class="lead">Fiiniixtech provides a turnkey service to a wide range of clients.
+            With the ability to design, manufacture, install and maintain complete projects including house wiring, switchgear,
+            motor control centres etc.
+            Fiiniixtech can deliver every project on time and on budget.</p>
+        <p><a class="btn btn-lg btn-primary" href="{% url 'mainpage:all_service' %}">Learn more on Serivces page</a></p>
+      </div>
+      <div class="col-md-5">
+        <img class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto contain"
+          alt="Responsive image" style="width:500;height:500"
+          src="{% static 'Images/home_image/5075.jpg' %}" />
+      </div>
+    </div>
+  </div>
+</main>
+{% include 'mainpage/navigations/footer.html' %}
+{% endblock %}

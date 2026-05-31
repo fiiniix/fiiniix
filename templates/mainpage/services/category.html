@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    {% if sercategory %}{{ sercategory.name }}{% else %}Services{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Nav -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+<br /><br />
+
+<main>
+    <div class="container-fluid">
+        <!-- START THE FEATURETTES -->
+        <hr class="my-4">
+        <div class="row featurette">
+            <div class="titlepage text-center">
+                <h2 class="featurette-heading">{{ sercategory.name|title }} Services</h2>
+            </div>
+        </div>
+
+        {% for service in services %}
+        <hr class="my-4">
+        <div class="row featurette align-items-center">
+            <div class="col-md-7 order-md-2">
+                <h2 class="featurette-heading">{{ service.title|title }}</h2>
+                <p class="lead">{{ service.description1 }}</p>
+                <p>
+                    <a class="btn btn-primary btn-lg" href="{{ service.get_absolute_url }}">Learn more</a>
+                </p>
+            </div>
+            <div class="col-md-5 order-md-1 text-center">
+                <img loading="lazy" class="img-fluid featurette-image mx-auto contain"
+                    alt="{{ service.title }} image" 
+                    style="width: 100%; max-width: 300px; height: auto;" 
+                    src="{{ service.icon.url }}" />
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- /END THE FEATURETTES -->
+    </div>
+    <!-- Footer -->
+    {% include 'mainpage/navigations/footer.html' %}
+</main>
+
+<!-- Custom CSS for Responsive Font Sizes -->
+<style>
+    .featurette-heading {
+        font-size: 2rem;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .featurette-heading {
+            font-size: 1.5rem;
+        }
+
+        .lead {
+            font-size: 0.9rem;
+        }
+
+        .btn-lg {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .featurette-heading {
+            font-size: 1.2rem;
+        }
+
+        .lead {
+            font-size: 0.8rem;
+        }
+
+        .btn-lg {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+{% endblock %}

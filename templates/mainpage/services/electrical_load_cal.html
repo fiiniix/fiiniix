@@ -1,0 +1,69 @@
+{%load static%}
+<title>AC & Energy Calculator</title>
+    <style>
+
+        .container {
+
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+        }
+
+
+    </style>
+<div class="item-right col-xs-12 col-sm-12">
+    <div class="lc-wrapper">
+        <div class="lc-container">
+            <div class="">
+                <h2>AC & Energy Calculator</h2>
+                <label>Room Area (sqm):</label>
+                <input class="form-control" type="number" id="roomArea" placeholder="Enter room size" required>
+                <br>
+                <label>Air Conditioner Power (BTU/h per unit)(power x 3.412):</label>
+                <input class="form-control" type="number" id="acPower" placeholder="Enter AC capacity" required>
+                <br>
+                <label>Solar Panel Power (W per unit):</label>
+                <input class="form-control" type="number" id="solarPower" placeholder="Enter solar panel power" required>
+                <br>
+                <label>Grid Power (W per unit):</label>
+                <input class="form-control" type="number" id="gridPower" placeholder="Enter grid power" required>
+                <br>
+                <label for="solarHours">Solar Sunlight Hours: </label>
+                <input class="form-control" type="number" id="solarHours" placeholder="Sun Availability Hours" value="5">
+                <br>
+                <label for="batteryHours">Battery Backup Hours(Full Charged): </label>
+                <input class="form-control" type="number" id="batteryHours" placeholder="Battery Hours" value="10">
+                <br>
+                <button onclick="calculate()">Calculate</button>
+                <h3 id="result"></h3>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        function calculate() {
+            let roomArea = parseFloat(document.getElementById('roomArea').value);
+            let acPower = parseFloat(document.getElementById('acPower').value);
+            let solarPower = parseFloat(document.getElementById('solarPower').value);
+            let gridPower = parseFloat(document.getElementById('gridPower').value);
+            let solarHours = parseFloat(document.getElementById('solarHours').value);
+            let batteryHours = parseFloat(document.getElementById('batteryHours').value);
+
+            if (!roomArea || !acPower || !solarPower ) {
+                document.getElementById('result').innerHTML = "Please fill all fields correctly.";
+                return;
+            }
+
+            let requiredBTU = roomArea * 600; // Approximate 600 BTU per square meter
+            let numACs = Math.ceil(requiredBTU / acPower);
+            let totalPower = numACs * (acPower / 3.412); // Convert BTU to Watts
+            let solarNeeded = Math.ceil((totalPower / solarPower);
+            //let gridNeeded = Math.ceil(totalPower / gridPower);
+            let batteryNeeded = totalPower * batteryHours;
+
+            document.getElementById('result').innerHTML = `Number of ACs Needed: ${numACs} <br>
+            Total Power Required: ${totalPower.toFixed(2)} Watt <br>
+            Solar Panels Needed: ${solarNeeded}  <br>
+
+            Battery Storage Needed: ${batteryNeeded.toFixed(2)} WH`;
+        }
+    </script>
+<script src="{% static 'js/calculator/electrical_power_cal.js' %}"></script>

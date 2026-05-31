@@ -1,0 +1,236 @@
+   {% load static %}
+   <!-- Overlay For Sidebars -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <style>
+    .fa-solid {
+        font-size: 30px;
+    }
+
+    .fa-solid[data-count]:after {
+        position: absolute;
+        right: 0%;
+        top: 1%;
+        content: attr(data-count);
+        font-size: 45%;
+        padding: .6em;
+        border-radius: 999px;
+        line-height: .75em;
+        color: white;
+        background: rgba(255, 0, 0, .85);
+        text-align: center;
+        min-width: 2em;
+        font-weight: bold;
+    }
+</style>
+   <div class="overlay"></div>
+   <!-- #END# Overlay For Sidebars -->
+   <!-- Search Bar -->
+   <div class="search-bar">
+       <div class="search-icon">
+           <i class="material-icons">search</i>
+       </div>
+       <input type="text" placeholder="START TYPING...">
+       <div class="close-search">
+           <i class="material-icons">close</i>
+       </div>
+   </div>
+   <!-- #END# Search Bar -->
+  <!-- Top Bar -->
+  <nav class="navbar" style="background-color: rgb(255, 255, 255) !important;">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a href="javascript:void(0);" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false"></a>
+            <a href="javascript:void(0);" class="bars"></a>
+            <a class="navbar-brand" href="/"><img width="90" height="40" src="{% static 'Images/icon/fiiniixNav3.png' %}" alt="Logo" /></a>
+        </div>
+        {% if user.is_authenticated %}
+        <div id="mydiv"></div>
+        {%comment%}
+        <div class="collapse navbar-collapse" id="navbar-collapse">
+            <!--<div id="notificate" data-url="{% url 'authentications:notificate' %}">-->
+            <div id="notificate" data-url="{% url 'authentications:notificate' %}">
+                <ul class="nav navbar-nav navbar-right">
+                    <div id=""></div>
+
+                    <li class="dropdown">
+                            <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button"  href="#">
+                                <!--<i id="notifiCount" class="fa fa-bell fa-solid" data-count="0" style="font-size:20px"></i>
+                                <i id="notifiCount" class="fa fa-bell fa-solid" data-count="4" style="font-size:20px"></i>-->
+                                <i class="material-icons">notifications</i>
+                                <p class="label-count" id="notifiCount">0</p>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark  text-wrap" id="notify" style="width: 300px !important;"></ul>
+                            <ul class="dropdown-menu">
+                                <li class="header">NOTIFICATIONS</li>
+                                <li class="body">
+                                    <ul class="menu" id="notify" style="width: 300px !important;"></ul>
+
+                                    <ul class="menu">
+
+                                        <li>
+                                            <a href=" {% url 'authentication:notify-detail'  %}">
+                                                <div class="icon-circle bg-purple">
+                                                    <i  class="material-icons">message</i>
+                                                </div>
+                                                <div class="menu-info">
+                                                    <h4 id="tt1">jkofsdsfklgbvdfdbnjbndfbn</h4>
+                                                    <p>
+                                                        <i id="tt2" class="material-icons">access_time</i> Yesterday
+                                                    </p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                </li>
+                                <li class="footer">
+                                    <a href="{% url 'authentication:notification' %}">View All Notifications</a>
+                                </li>
+                            </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+        {%endcomment%}
+        {%comment%}
+        <script type="text/babel">
+            //import  useState  from "react";
+            function Notification(){
+                    const socket = new WebSocket('ws://' + window.location.host + '/ws/notifications/');
+                    socket.onopen = function (e) {
+                            console.log('Socket successfully connected.');
+                            socket.send(JSON.stringify({ type: 'get_notifications' }));
+                        };
+                        socket.onmessage = function(e) {
+                            const data = JSON.parse(e.data);
+                            const notify =data.notification;
+                            //let parsedData = JSON.parse(notify[0]);
+                            console.log('Notifications:', notify);
+                           // console.log('Notifications:', parsedData.unread);
+                            //document.getElementById("notifiCount").innerHTML = parsedData.unread;
+                        };
+
+                return(
+                    <div id="notificate">
+                        <ul className="nav navbar-nav navbar-right">
+                            <li className="dropdown">
+                                <a href="javascript:void(0);" className="dropdown-toggle" data-toggle="dropdown" role="button" >
+                                    <i className="material-icons">notifications</i>
+                                    <p className="label-count" id="notifiCount">0</p>
+                                </a>
+                                <ul className="dropdown-menu">
+                                    <li className="header">NOTIFICATIONS</li>
+                                    <li className="body">
+
+
+                                        <ul className="menu" id = 'notify'>
+
+                                            <li>
+                                                <a href="#">
+                                                    <div className="icon-circle bg-purple">
+                                                        <i  className="material-icons">message</i>
+                                                    </div>
+                                                    <div className="menu-info">
+                                                        <h4 id="tt1">jkofsdsfklgbvdfdbnjbndfbn</h4>
+                                                        <p>
+                                                            <i id="tt2" className="material-icons">access_time</i> Yesterday
+                                                        </p>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                    </li>
+                                    <li className="footer">
+                                        <a href="{% url 'message:message_summary' %}">View All Notifications</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    )
+                };
+                ReactDOM.render(<Notification />, document.getElementById('mydiv'))
+        </script>
+        <script src="{% static 'js/iotPowerSystem/notifications.js' %}"></script>
+        {%endcomment%}
+        <div id="notificate">
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" >
+                        <!--<i class="material-icons" style="line-height: 30px !important;">notifications</i>-->
+                        <img src="{% static 'images/notifications.png'%}" width="40" height="40" alt="User" />
+                        <p class="label-count" style="line-height: 25px !important; background-color: rgb(255, 255, 255); font-size: 22px important; color: black;" id="notifiCount">0</p>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <ul class="dropdown-menu"></ul>
+                        <li class="header">NOTIFICATIONS</li>
+                        <li class="body">
+                            <ul class="menu" id="notify" style="width: 300px !important;"></ul>
+                            <ul class="menu">
+
+                            </ul>
+                        </li>
+                        <li class="footer">
+                            <a href="{% url 'authentication:notification' %}">View All Notifications</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <script>
+             // setup chat scoket
+             var socket = new WebSocket('ws://' + window.location.host + '/ws/notifications/');
+
+                // on socket open
+                socket.onopen = function (e) {
+                    console.log('Socket successfully connected.');
+
+                    // Request notifications from the server
+                    socket.send(JSON.stringify({ type: 'get_notifications' }));
+                };
+                                // on socket close
+                socket.onclose = function (e) {
+                    console.log('Socket closed unexpectedly');
+                };
+
+                // on receiving message on group
+                socket.onmessage = function (e) {
+                    var data = JSON.parse(e.data);
+                    var notifyy =data.notification;
+                    var parsedData = JSON.parse(notifyy[0]);
+
+                    document.getElementById("notifiCount").innerHTML = parsedData.unread;
+
+                    for(var i = 0; i < notifyy.length; i++) {
+                  var message = notifyy[i];
+                  var messa =JSON.parse(message );
+                  console.log(messa);
+                    var r =`
+                            <li>
+                                <a href="http://192.168.0.25:8001/authentication/notify-detail/${messa.station_codes}">
+                                    <div class="icon-circle bg-purple">
+                                        <i  class="material-icons">message</i>
+                                    </div>
+                                    <div class="menu-info">
+                                    <h4 id="tt1">${messa.station_codes}</h4>
+                                        <p sytle="font-size: 0.5rem !important;">
+                                            <i id="tt2" class="material-icons">access_time</i> ${messa.time}
+                                        </p>
+                                    </div>
+                                </a>
+                            </li>
+                            `
+                            document.getElementById("notify").innerHTML += r;
+                }
+
+                };
+
+
+
+
+        </script>
+        {%endif%}
+    </div>
+</nav>

@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>fiiniix Tech</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="icon" href="{% static 'Images/icon/favicon.ico' %}" type="image/x-icon">
+    <link href="{% static 'css/bootstrap1.min.css' %}" rel="stylesheet" crossorigin="anonymous" />
+    <link href="{% static 'css/dashboard.css' %}" rel="stylesheet" crossorigin="anonymous" />
+    <link href="{% static 'css/carolusrel.css' %}" rel="stylesheet" type="text/css" />
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/frame.css' %}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="{% static 'flags/sprite.css' %}" />
+    
+    <link rel="stylesheet" type="text/css" href="{% static 'slick/slick/slick.css'%}"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'slick/slick/slick-theme.css' %}"/>   
+</head>
+
+<body>
+  
+        <div id="content">
+            {% block content %}
+
+            {% endblock %}
+        </div>
+        <!-- Footer -->
+
+    <script src="{% static 'js/bootstrap.js' %}"></script>
+    <script src="{% static 'js/jquery3_5_1.js' %}"></script>
+    <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript" src="{% static 'slick/slick/slick.js'%}"></script>
+    <script src="{% static 'js/myquery.js' %}"></script>
+    <script src="{% static 'js/to_top.js' %}"></script>
+    <script src="{% static 'js/popper2_10_2.min.js' %}"></script>
+    <script src="{% static 'js/form-validation.js' %}"></script>
+    
+    <!--<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"
+        integrity="sha384-zNy6FEbO50N+Cg5wap8IKA4M/ZnLJgzc6w2NqACZaK0u0FXfOWRRJOnQtpZun8ha" crossorigin="anonymous">
+    </script>-->
+</body>    
+</html>

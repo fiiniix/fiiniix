@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+{% if category %}{{ category.name }}{% else %}products{% endif %}
+{% endblock %}
+{% block content %}
+<!-- Responsive Styles -->
+<style>
+    /* General Styling */
+    .product-box {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        padding: 8px;
+        margin: 5px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        color:rgb(55, 51, 51)
+    }
+
+    .product-item img {
+        max-height: 160px;
+        object-fit: cover;
+    }
+
+    .text-truncate {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Responsive Styling */
+    @media (max-width: 768px) {
+        /* Adjust font size on mobile */
+        .breadcrumb, .product-item .h6, .product-item .d-flex, .product-item a {
+            font-size: 0.75rem;
+        }
+
+        .breadcrumb input[type="text"], .breadcrumb input[type="submit"] {
+            font-size: 0.75rem;
+        }
+
+        /* Adjust product box dimensions for mobile */
+        .product-box {
+            margin: 3px;
+            padding: 6px;
+        }
+
+        .product-item img {
+            max-height: 160px;
+        }
+
+
+        .text-center p, .text-center a {
+            font-size: 0.75rem;
+        }
+
+        /* Adjust star and price size */
+        .product-item h6, .product-item small {
+            font-size: 0.75rem;
+        }
+    }
+</style>
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Nav -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+<br /><br /><br /><br />
+
+<body>
+    <!-- Breadcrumb Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-12">
+                <nav class="breadcrumb mb-30" style="background-color: rgb(239, 230, 219); padding: 0.75rem 1rem;">
+                    <a class="breadcrumb-item text-dark" href="/">Home</a>
+                    <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                    <span class="breadcrumb-item active">Shop List</span>
+                    <form style="margin-left: 5%; display: flex;" action="{% url 'shop:search' %}" method="get">
+                        <input type="text" name="q" value="{{ query }}" placeholder="Search"
+                            style="padding: 0.375rem 0.75rem; margin: 2%; background-color: #fff; border: 1px solid #ced4da; border-radius: 0.25rem;">
+                        <input type="submit" value="Search">
+                    </form>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+
+    <!-- Shop Start -->
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <!-- Shop Product Start -->
+            <div class="col-12">
+                <div class="row pb-3">
+                    {% for product in products %}
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6 pb-1">
+                        <!--<div class="single-boxx product-box">-->
+                        <div class="product-box">
+                            <div class="product-item">
+                                <div class="product-img position-relative  overflow-hidden">
+                                    <a href="{{ product.get_absolute_url }}"><img class="img-fluid w-100" src="{{ product.image.url }}" alt="{{ product.product_name }}"></a>
+                                </div>
+                                <div class="text-center p-2">
+                                    <a class="text-decoration-none text-truncate" href="{{ product.get_absolute_url }}" style="display: block;">{{ product.product_type }}</a>
+                                    <a class="text-decoration-none text-truncate" href="{{ product.get_absolute_url }}" style="font-size: 0.8rem;">{{ product.product_name }}</a>
+                                    <div class="d-flex align-items-center justify-content-center mt-1">
+                                        <h6 style="font-size: 0.9rem;"><code>&#x20A6</code>{{ product.sell_price }}</h6>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <small class="fa fa-star text-primary mr-1"></small>
+                                        <small class="fa fa-star text-primary mr-1"></small>
+                                        <small class="fa fa-star text-primary mr-1"></small>
+                                        <small class="fa fa-star text-primary mr-1"></small>
+                                        <small class="fa fa-star text-primary mr-1"></small>
+                                        <small style="font-size: 0.7rem;">(99)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <!-- Shop Product End -->
+        </div>
+    </div>
+</body>
+{% include 'mainpage/navigations/footer.html' %}
+
+
+
+{% endblock %}

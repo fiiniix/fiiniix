@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    {{ service.title }}
+{% endblock %}
+
+{% block content %}
+
+<!-- Responsive Font Styling -->
+<style>
+    .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+    }
+
+    .featurette-heading {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+        padding: 0.75rem 1.25rem;
+    }
+
+    .titlepage h2 {
+        font-size: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .featurette-heading {
+            font-size: 1.5rem;
+        }
+
+        .lead {
+            font-size: 0.9rem;
+        }
+
+        .btn-lg {
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+        }
+
+        .titlepage h2 {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .featurette-heading {
+            font-size: 1.2rem;
+        }
+
+        .lead {
+            font-size: 0.8rem;
+        }
+
+        .btn-lg {
+            font-size: 0.8rem;
+            padding: 0.5rem 0.9rem;
+        }
+
+        .titlepage h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    <header>
+        <div class="fixed-top row">
+            <!-- Logo -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav2.html' %}
+            </div>
+            <!-- Navigation -->
+            <div class="col-md-12">
+                {% include 'mainpage/navigations/nav1.html' %}
+            </div>
+        </div>
+    </header>
+</div>
+<br /><br />
+
+<div class="container-fluid">
+    <!-- START THE FEATURETTES -->
+    <hr class="my-4">
+    <div class="row featurette">
+        <div class="titlepage text-center">
+            <h2>{{ service.title }}</h2>
+        </div>
+        <div class="col-md-7">
+            <h4 class="featurette-heading">Renewable Energy Design <span class="text-muted">Services</span></h4>
+            <p class="lead">Fiiniix technology provides the best service in strategic planning and implementation of renewable energy solutions.</p>
+        </div>
+        <div class="col-md-5 text-center">
+            <img class="bd-placeholder-img featurette-image img-fluid mx-auto contain"
+                 alt="Renewable Energy" 
+                 style="width: 90%; height: auto;"
+                 src="{% static 'Images/home_image/pexels-los-muertos-crew-8853502.jpg' %}" />
+        </div>
+    </div>
+
+    <hr class="my-4">
+    <div class="row featurette">
+        <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading">Smart System Automation and IoT <span class="text-muted"></span></h2>
+            <p class="lead">Innovative solutions for automating systems and integrating IoT technologies.</p>
+            <p>
+                <a class="btn btn-lg btn-primary" href="{% url 'mainpage:all_service' %}">Learn more</a>
+            </p>
+        </div>
+        <div class="col-md-5 order-md-1 text-center">
+            <img class="bd-placeholder-img featurette-image img-fluid mx-auto contain"
+                 alt="Smart System Automation" 
+                 style="width: 90%; height: auto;"
+                 src="{% static 'Images/home_image/smarthome.jpg' %}" />
+        </div>
+    </div>
+
+    <hr class="my-4">
+    <div class="row featurette">
+        <div class="col-md-7">
+            <h2 class="featurette-heading">Electrical Installation and House Wiring <span class="text-muted"></span></h2>
+            <p class="lead">Fiiniixtech provides a complete service to a wide range of clients, from design and manufacture to installation and maintenance. We deliver every project on time and on budget.</p>
+            <p>
+                <a class="btn btn-lg btn-primary" href="{% url 'mainpage:all_service' %}">Learn more on Services page</a>
+            </p>
+        </div>
+        <div class="col-md-5 text-center">
+            <img class="bd-placeholder-img featurette-image img-fluid mx-auto contain"
+                 alt="Electrical Installation" 
+                 style="width: 90%; height: auto;"
+                 src="{% static 'Images/home_image/5075.jpg' %}" />
+        </div>
+    </div>
+    <!-- /END THE FEATURETTES -->
+</div>
+
+<!-- Footer -->
+{% include 'mainpage/navigations/footer.html' %}
+{% endblock %}
