@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
 {%  load static %}
@@ -11,15 +10,15 @@
                         <!-- Logo -->
                         {% include 'mainpage/navigations/nav2.html' %}
                         <!-- Nav -->
-  
+
                   </div> <br /><br /><br /><br /><br /><br />
-                </header>        
+                </header>
              </div>
 
   {% if registered %}
   <h3>Thank you for registering!</h3>
       {% else %}
-        <h2 class="text-center">Register Here</h3>
+        <h2 class="text-center">Register Here</h2>
           <div class="container-fluid">
             <div class="main-wrapper login-body">
                 <div class="login-wrapper">
@@ -30,20 +29,62 @@
                                   <form action="{% url 'authentication:register' %}" method="post"  novalidate>
                                     {% include 'partials/_messages.html' %}
                                     {% csrf_token %}
-                              
-                                    {%comment%}    {{ form.as_ul }}  {%endcomment%}
-                                    {% for field in form %}
-                                        <div>
-                                            {{ field.errors }}
-                                          {{ field.label_tag }}
-                                            {{ field }}
-                                        </div>
-                                    {% endfor %} 
-      
+
+                                    <div class="form-group">
+                                        {{ form.username.errors }}
+                                        <label for="{{ form.username.id_for_label }}">Username <span class="text-danger">*</span></label>
+                                        {{ form.username }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.first_name.errors }}
+                                        <label for="{{ form.first_name.id_for_label }}">First Name <span class="text-danger">*</span></label>
+                                        {{ form.first_name }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.last_name.errors }}
+                                        <label for="{{ form.last_name.id_for_label }}">Last Name <span class="text-danger">*</span></label>
+                                        {{ form.last_name }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.email.errors }}
+                                        <label for="{{ form.email.id_for_label }}">Email <span class="text-danger">*</span></label>
+                                        {{ form.email }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.phone_number.errors }}
+                                        <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                                        {{ form.phone_number }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.country.errors }}
+                                        <label for="{{ form.country.id_for_label }}">Country</label>
+                                        {{ form.country }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.state.errors }}
+                                        <label for="{{ form.state.id_for_label }}">State / Province / Region</label>
+                                        {{ form.state }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.town_city.errors }}
+                                        <label for="{{ form.town_city.id_for_label }}">Town / City</label>
+                                        {{ form.town_city }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.address_line_1.errors }}
+                                        <label for="{{ form.address_line_1.id_for_label }}">Address (Street, House No.)</label>
+                                        {{ form.address_line_1 }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.password.errors }}
+                                        <label for="{{ form.password.id_for_label }}">Password <span class="text-danger">*</span></label>
+                                        {{ form.password }}
+                                    </div>
+
                                         <br />
                                       <div class="form-group">
                                         <button class="btn btn-primary btn-block" type="submit" name="">Register</button>
-                                      </div>                                
+                                      </div>
                                   </form>
                                   {%endif%}
                               </div>

@@ -1,5 +1,5 @@
 {% extends "./base_admin.html" %}
-{%  load static %}
+{% load static %}
 {% block title %}Staff{% endblock %}
 {% block content %}
 
@@ -11,7 +11,7 @@
     <div class="page-wrapper">
         <div class="content container-fluid">
             <div class="row">
-                <div class="col-xl-4 col-sm-4 col-12">
+                <div class="col-xl-3 col-sm-6 col-12">
                     <div class="card">
                         <div class="card-body">
                             <div class="dash-widget-header">
@@ -19,14 +19,15 @@
                                     <i class="fe fe-users"></i>
                                 </span>
                                 <div class="dash-count">
-                                    <a href="#" class="count-title">User Count</a>
-                                    <a href="#" class="count"> 10,320</a>
+                                    <a href="{% url 'staffpage:users_list' %}" class="count-title">Customers</a>
+                                    <a href="{% url 'staffpage:users_list' %}"
+                                        class="count">{{total_user_count|default:0 }}</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-4 col-sm-4 col-12">
+                <div class="col-xl-3 col-sm-6 col-12">
                     <div class="card">
                         <div class="card-body">
                             <div class="dash-widget-header">
@@ -34,14 +35,15 @@
                                     <i class="fe fe-phone"></i>
                                 </span>
                                 <div class="dash-count">
-                                    <a href="#" class="count-title">Call Duration</a>
-                                    <a href="#" class="count"> 14,628</a>
+                                    <a href="{% url 'staffpage:payment' %}" class="count-title">Transactions</a>
+                                    <a href="{% url 'staffpage:payment' %}"
+                                        class="count">{{payment_stats.total_transactions|default:0 }}</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-4 col-sm-4 col-12">
+                <div class="col-xl-3 col-sm-6 col-12">
                     <div class="card">
                         <div class="card-body">
                             <div class="dash-widget-header">
@@ -49,8 +51,42 @@
                                     <i class="fe fe-comments"></i>
                                 </span>
                                 <div class="dash-count">
-                                    <a href="#" class="count-title">Chat Count</a>
-                                    <a href="#" class="count"> 2,980</a>
+                                    <a href="{% url 'staffpage:payment' %}?logistics_status=processing"
+                                        class="count-title">Pending Logistics</a>
+                                    <a href="{% url 'staffpage:payment' %}?logistics_status=processing"
+                                        class="count">{{payment_stats.pending_logistics|default:0 }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-sm-6 col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="dash-widget-header">
+                                <span class="dash-widget-icon" style="background: #0d9488;">
+                                    <i class="fe fe-mail"></i>
+                                </span>
+                                <div class="dash-count">
+                                    <a href="{% url 'staffpage:contact_messages' %}" class="count-title">Contact Messages</a>
+                                    <a href="{% url 'staffpage:contact_messages' %}"
+                                        class="count">{{ total_contact_count|default:0 }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-sm-6 col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="dash-widget-header">
+                                <span class="dash-widget-icon" style="background: #6366f1;">
+                                    <i class="fe fe-file-text"></i>
+                                </span>
+                                <div class="dash-count">
+                                    <a href="{% url 'staffpage:quote_requests' %}" class="count-title">Quote Requests</a>
+                                    <a href="{% url 'staffpage:quote_requests' %}"
+                                        class="count">{{ total_quote_count|default:0 }}</a>
                                 </div>
                             </div>
                         </div>
@@ -62,52 +98,101 @@
 
                     <div class="card card-table flex-fill">
                         <div class="card-header">
-                            <h4 class="card-title float-start">User List</h4>
+                            <h4 class="card-title float-start">Recent Transactions</h4>
                             <div class="table-search float-end">
                                 <input type="text" class="form-control" placeholder="Search">
                                 <button class="btn" type="submit"><i class="fa fa-search"></i></button>
                             </div>
                         </div>
                         <div class="card-body">
-                                <div class="table-responsive no-radius">
-                                    <table class="table table-hover table-center">
-                                        <thead>
-                                            <tr>
-                                                <th>User Id</th>
-                                                <th>User Name</th>
-                                                <th class="text-center">Joined Date</th>
-                                                <th class="text-center">Last Seen</th>
-                                                <th class="text-end">Status</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {% for person in users %}
-                                            <tr>
-                                                <td class="text-nowrap">
-                                                    <div class="font-weight-600">{{person.id}}</div>
-                                                </td>
-                                                <td class="text-nowrap">{{person.email}}</td>
-                                                <td class="text-center">{{person.get_full_name}}</td>
-                                                <td class="text-center">{{person.updated_at}}</td>
-                                                {% if  person.is_active == True %}
-                                                <td class="text-end">
-                                                    <div class="font-weight-600 text-success">Active</div>
-                                                </td>
-                                                {% else %}
-                                                <td class="text-end">
-                                                    <div class="font-weight-600 text-danger">Inactive</div>
-                                                </td>
-                                                {% endif %}
-                                            </tr>
-                                            {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </div>
+                            <div class="table-responsive no-radius">
+                                <table class="table table-hover table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th class="text-center">Amount</th>
+                                            <th class="text-center">Payment</th>
+                                            <th class="text-center">Logistics</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for pay in recent_payments %}
+                                        <tr>
+                                            <td class="text-nowrap">
+                                                <div class="font-weight-600">{{ pay.email }}</div>
+                                                <small class="text-muted">{{ pay.created_at|date:"M d, Y H:i" }}</small>
+                                            </td>
+                                            <td class="text-center">{{ pay.total_amount }}</td>
+                                            <td class="text-center">{{ pay.get_status_display }}</td>
+                                            <td class="text-center">{{ pay.get_logistics_status_display }}</td>
+                                            <td class="text-end"><a href="{% url 'staffpage:payment_detail' pay.id %}"
+                                                    class="btn btn-sm btn-primary">Manage</a></td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">No transaction yet.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
                 </div>
             </div>
+
+            <!-- Recent Contact Messages -->
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <div class="card card-table flex-fill">
+                        <div class="card-header">
+                            <h4 class="card-title float-start">Recent Contact Messages</h4>
+                            <div class="float-end">
+                                <a href="{% url 'staffpage:contact_messages' %}" class="btn btn-sm" style="background:#0d9488;color:#fff;border-radius:8px;font-weight:600;">View All</a>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive no-radius">
+                                <table class="table table-hover table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Subject</th>
+                                            <th>Phone</th>
+                                            <th class="text-end">Received</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for c in recent_contacts %}
+                                        <tr>
+                                            <td class="text-nowrap">
+                                                <div class="font-weight-600">{{ c.first_name }} {{ c.last_name }}</div>
+                                                {% if c.username_contact %}<small class="text-muted">@{{ c.username_contact }}</small>{% endif %}
+                                            </td>
+                                            <td>{{ c.email }}</td>
+                                            <td>{{ c.subject }}</td>
+                                            <td>{{ c.phone_number }}</td>
+                                            <td class="text-end">
+                                                <small class="text-muted">{{ c.created_at|date:"M d, Y H:i" }}</small>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">No contact messages yet.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /Recent Contact Messages -->
+
         </div>
     </div>
 

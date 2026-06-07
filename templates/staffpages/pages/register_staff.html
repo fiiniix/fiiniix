@@ -1,0 +1,23 @@
+{% extends "staffpages/base_admin.html" %}
+{% load static %}
+{% block title %}Register Staff{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="content container-fluid">
+    <div class="page-header">
+      <h3 class="page-title">Register Staff</h3>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="btn btn-primary" type="submit">Create Staff</button>
+          <a href="{% url 'staffpage:manage_staff' %}" class="btn btn-link">Back</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

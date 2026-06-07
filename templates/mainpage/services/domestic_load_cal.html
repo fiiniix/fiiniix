@@ -1,184 +1,135 @@
 {%load static%}
-<style>
-   .btn-quote {
-    font-family: poppins, lato, verdana;
-    border-radius: 9px;
-    border: 1px solid #1a76af;
-    background-color: #1a76af;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.btn-quote:hover {
-    background-color: #155a8a;
-
-    .gadget.active {
-    background-color: #ddd;
-    border: 2px solid #1a76af;
-    cursor: pointer;
-}
-
-.gadget:hover {
-    background-color: #f0f0f0;
-}
-}
-</style>
+<form method="POST" id="inverter_load_form" action="{% url 'mainpage:request_domestic_load_quote' %}" autocomplete="off" novalidate="">
+    {% csrf_token %}
 <div class="row">
     <div class="item-left col-xs-12 col-sm-12 col-md-8 col-lg-8">
         <div class="lc-wrapper">
             <div class="lc-container">
-                <div class="gadgets">
-                    <!-- List of gadget -->
-                    <div class="heading">Appliance</div>
-                    <input class="heading2" type="text" value="Quantity" readonly="">
-                    <input class="heading2" type="text" value="Load" readonly=""><br><br>
-
-                    <div class="gadget bulb" onclick="selectBulb(); totalBulbLoad(); calcTotalLoad();">
-                    <i>✓</i>Incandecent Bulb
+                <div class="gadget-header">
+                    <span class="heading">Appliance</span>
+                    <span class="heading2">Quantity</span>
+                    <span class="heading2">Load</span>
+                </div>
+                <div class="gadgets">    
+                    <div class="gadget gadget-row bulb" onclick="selectBulb(); totalBulbLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Incandescent Bulb</span>
+                        <input type="number" min="0" id="bulb-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalBulbLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="bulb-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="bulb-qty" placeholder="Quantity?" disabled="" onchange="totalBulbLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="bulb-load" placeholder="Power(Watt)" readonly=""><br><br>
-
-                    <div class="gadget tlight" onclick="selectTlight(); totalTlightLoad(); calcTotalLoad();">
-                    <i>✓</i>Tube Light
+                    <div class="gadget gadget-row tlight" onclick="selectTlight(); totalTlightLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Tube Light</span>
+                        <input type="number" min="0" id="tlight-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTlightLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tlight-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="tlight-qty" placeholder="Quantity?" disabled="" onchange="totalTlightLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="tlight-load" placeholder="Power(Watt)" readonly=""><br><br>
-
-                    <div class="gadget ledlamp" onclick="selectLedlamp(); totalLedlampLoad(); calcTotalLoad();">
-                    <i>✓</i>LED Lamp
+                    <div class="gadget gadget-row ledlamp" onclick="selectLedlamp(); totalLedlampLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LED Lamp</span>
+                        <input type="number" min="0" id="ledlamp-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalLedlampLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="ledlamp-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="ledlamp-qty" placeholder="Quantity?" disabled="" onchange="totalLedlampLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="ledlamp-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget fan" onclick="selectFan(); totalFanLoad(); calcTotalLoad();">
-                    <i>✓</i>Fan
+                    <div class="gadget gadget-row fan" onclick="selectFan(); totalFanLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fan</span>
+                        <input type="number" min="0" id="fan-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFanLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fan-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="fan-qty" placeholder="Quantity?" disabled="" onchange="totalFanLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="fan-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget msystem" onclick="selectMsystem(); totalMsystemLoad(); calcTotalLoad();">
-                    <i>✓</i>Music System
+                    <div class="gadget gadget-row msystem" onclick="selectMsystem(); totalMsystemLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Music System</span>
+                        <input type="number" min="0" id="msystem-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalMsystemLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="msystem-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="msystem-qty" placeholder="Quantity?" disabled="" onchange="totalMsystemLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="msystem-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget tvone" onclick="selectTvone(); totalTvoneLoad(); calcTotalLoad();">
-                    <i>✓</i>LCD/LED TV (&lt; 42")
+                    <div class="gadget gadget-row tvone" onclick="selectTvone(); totalTvoneLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LCD/LED TV (< 42")</span>
+                        <input type="number" min="0" id="tvone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTvoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvone-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="tvone-qty" placeholder="Quantity?" disabled="" onchange="totalTvoneLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="tvone-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget tvtwo" onclick="selectTvtwo(); totalTvtwoLoad(); calcTotalLoad();">
-                    <i>✓</i>LCD/LED TV (&gt; 42")
+                    <div class="gadget gadget-row tvtwo" onclick="selectTvtwo(); totalTvtwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LCD/LED TV (> 42")</span>
+                        <input type="number" min="0" id="tvtwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTvtwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvtwo-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="tvtwo-qty" placeholder="Quantity?" disabled="" onchange="totalTvtwoLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="tvtwo-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget desktop" onclick="selectDesktop(); totalDesktopLoad(); calcTotalLoad();">
-                    <i>✓</i>Desktop Computer
+                    <div class="gadget gadget-row desktop" onclick="selectDesktop(); totalDesktopLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Desktop Computer</span>
+                        <input type="number" min="0" id="desktop-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalDesktopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="desktop-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="desktop-qty" placeholder="Quantity?" disabled="" onchange="totalDesktopLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="desktop-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget laptop" onclick="selectLaptop(); totalLaptopLoad(); calcTotalLoad();">
-                    <i>✓</i>Laptop
+                    <div class="gadget gadget-row laptop" onclick="selectLaptop(); totalLaptopLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Laptop</span>
+                        <input type="number" min="0" id="laptop-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalLaptopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="laptop-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="laptop-qty" placeholder="Quantity?" disabled="" onchange="totalLaptopLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="laptop-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget fridgeone" onclick="selectFridgeone(); totalFridgeoneLoad(); calcTotalLoad();">
-                    <i>✓</i>Refrigerator (165-250Ltr)
+                    <div class="gadget gadget-row fridgeone" onclick="selectFridgeone(); totalFridgeoneLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (165-250Ltr)</span>
+                        <input type="number" min="0" id="fridgeone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgeoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgeone-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="fridgeone-qty" placeholder="Quantity?" disabled="" onchange="totalFridgeoneLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="fridgeone-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget fridgetwo" onclick="selectFridgetwo(); totalFridgetwoLoad(); calcTotalLoad();">
-                    <i>✓</i>Refrigerator (250-350Ltr)
+                    <div class="gadget gadget-row fridgetwo" onclick="selectFridgetwo(); totalFridgetwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (250-350Ltr)</span>
+                        <input type="number" min="0" id="fridgetwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgetwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgetwo-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="fridgetwo-qty" placeholder="Quantity?" disabled="" onchange="totalFridgetwoLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="fridgetwo-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget fridgethree" onclick="selectFridgethree(); totalFridgethreeLoad(); calcTotalLoad();">
-                    <i>✓</i>Refrigerator (350-450Ltr)
+                    <div class="gadget gadget-row fridgethree" onclick="selectFridgethree(); totalFridgethreeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (350-450Ltr)</span>
+                        <input type="number" min="0" id="fridgethree-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgethreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgethree-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="fridgethree-qty" placeholder="Quantity?" disabled="" onchange="totalFridgethreeLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="fridgethree-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget fridgefour" onclick="selectFridgefour(); totalFridgefourLoad(); calcTotalLoad();">
-                    <i>✓</i>Refrigerator (&gt; 450Ltr)
+                    <div class="gadget gadget-row fridgefour" onclick="selectFridgefour(); totalFridgefourLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (> 450Ltr)</span>
+                        <input type="number" min="0" id="fridgefour-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgefourLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgefour-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="fridgefour-qty" placeholder="Quantity?" disabled="" onchange="totalFridgefourLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="fridgefour-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget acone" onclick="selectAcone(); totalAconeLoad(); calcTotalLoad();">
-                    <i>✓</i>AC - 1HP
+                    <div class="gadget gadget-row acone" onclick="selectAcone(); totalAconeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 1HP</span>
+                        <input type="number" min="0" id="acone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acone-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="acone-qty" placeholder="Quantity?" disabled="" onchange="totalAconeLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="acone-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget invacone" onclick="selectInvAcone(); totalInvAconeLoad(); calcTotalLoad();">
-                    <i>✓</i> Inv AC - 1HP
+                    <div class="gadget gadget-row invacone" onclick="selectInvAcone(); totalInvAconeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Inv AC - 1HP</span>
+                        <input type="number" min="0" id="invacone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalInvAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invacone-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="invacone-qty" placeholder="Quantity?" disabled="" onchange="totalInvAconeLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="invacone-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget actwo" onclick="selectActwo(); totalActwoLoad(); calcTotalLoad();">
-                    <i>✓</i>AC - 1.5HP
+                    <div class="gadget gadget-row actwo" onclick="selectActwo(); totalActwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 1.5HP</span>
+                        <input type="number" min="0" id="actwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="actwo-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="actwo-qty" placeholder="Quantity?" disabled="" onchange="totalActwoLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="actwo-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget invactwo" onclick="selectInvActwo(); totalInvActwoLoad(); calcTotalLoad();">
-                    <i>✓</i>Inv AC - 1.5HP
+                    <div class="gadget gadget-row invactwo" onclick="selectInvActwo(); totalInvActwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Inv AC - 1.5HP</span>
+                        <input type="number" min="0" id="invactwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalInvActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invactwo-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="invactwo-qty" placeholder="Quantity?" disabled="" onchange="totalInvActwoLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="invactwo-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget acthree" onclick="selectActhree(); totalActhreeLoad(); calcTotalLoad();">
-                    <i>✓</i>AC - 2HP
+                    <div class="gadget gadget-row acthree" onclick="selectActhree(); totalActhreeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 2HP</span>
+                        <input type="number" min="0" id="acthree-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalActhreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acthree-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="acthree-qty" placeholder="Quantity?" disabled="" onchange="totalActhreeLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="acthree-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget toaster" onclick="selectToaster(); totalToasterLoad(); calcTotalLoad();">
-                    <i>✓</i>Toaster
+                    <div class="gadget gadget-row toaster" onclick="selectToaster(); totalToasterLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Toaster</span>
+                        <input type="number" min="0" id="toaster-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalToasterLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="toaster-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="toaster-qty" placeholder="Quantity?" disabled="" onchange="totalToasterLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="toaster-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget washingmachine" onclick="selectWashingmachine(); totalWashingmachineLoad(); calcTotalLoad();">
-                    <i>✓</i>Washing Machine
+                    <div class="gadget gadget-row washingmachine" onclick="selectWashingmachine(); totalWashingmachineLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Washing Machine</span>
+                        <input type="number" min="0" id="washingmachine-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalWashingmachineLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="washingmachine-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="washingmachine-qty" placeholder="Quantity?" disabled="" onchange="totalWashingmachineLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="washingmachine-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget gamingconsole" onclick="selectGamingconsole(); totalGamingconsoleLoad(); calcTotalLoad();">
-                    <i>✓</i>Gaming Console
+                    <div class="gadget gadget-row gamingconsole" onclick="selectGamingconsole(); totalGamingconsoleLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Gaming Console</span>
+                        <input type="number" min="0" id="gamingconsole-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalGamingconsoleLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="gamingconsole-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="gamingconsole-qty" placeholder="Quantity?" disabled="" onchange="totalGamingconsoleLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="gamingconsole-load" placeholder="Power(W)" readonly=""><br><br>
-
-                    <div class="gadget microwaveoven" onclick="selectMicrowaveoven(); totalMicrowaveovenLoad(); calcTotalLoad();">
-                    <i>✓</i>Microwave Oven
+                    <div class="gadget gadget-row microwaveoven" onclick="selectMicrowaveoven(); totalMicrowaveovenLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Microwave Oven</span>
+                        <input type="number" min="0" id="microwaveoven-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalMicrowaveovenLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="microwaveoven-load" placeholder="W" readonly>
                     </div>
-                    <input type="number" min="0" class="" id="microwaveoven-qty" placeholder="Quantity?" disabled="" onchange="totalMicrowaveovenLoad(); calcTotalLoad();">
-                    <input type="number" min="0" name="load" class="" id="microwaveoven-load" placeholder="Power(W)" readonly=""><br><br>
                 </div>
             </div>
         </div>
     </div>
     <div class="item-right col-xs-12 col-sm-12 col-md-4 col-lg-4">
         <div class="results">
-        <form method="POST" id="inverter_load_form" autocomplete="off" novalidate="">
             <div class="total-load">
             <h3>Your Total Load<br>▾</h3>
-            <input type="text" id="total-load" value="0" readonly="" style="font-family: poppins, lato, verdana; width: 200px; color: #dd3333; font-size: 28px; font-weight: 400; margin: 0; border: none; text-align: center; cursor: default; margin: 0 auto;">
+            <input type="text" id="total-load" name="total_load" value="0" readonly="">
             <h4>Watts</h4>
 
             <hr>
@@ -189,14 +140,14 @@
                 Recommended<br>
                 Inverter Rating<br>▾
             </h3>
-            <input type="text" id="rating" value="0" readonly="" style="font-family: poppins, lato, verdana; width: 200px; color: #dd3333; font-size: 28px; font-weight: 400; margin: 0; border: none; text-align: center; cursor: default; margin: 0 auto;">
+            <input type="text" id="rating" name="inverter_rating" value="0" readonly="">
             <h4>VA</h4>
 
             <hr>
             </div>
 
             <h6>Choose Battery Capacity</h6>
-            <select id="battery-capacity" value="" onchange="calcBackupTime();">
+            <select id="battery-capacity" name="battery_capacity" onchange="calcBackupTime();">
                 <option value="">&nbsp;Select An Option</option>
                 <option value="220">220 Ah</option>
                 <!--<option value="200">200 Ah</option>-->
@@ -212,7 +163,7 @@
                 Recommended<br>
                 Inverter Battery<br>▾
             </h3>
-            <input type="text" id="inverter_battery" value="0v" readonly="" style=" background-color:#f0f8ff00; font-family: poppins, lato, verdana; width: 200px; color: #dd3333; font-size: 28px; font-weight: 400; margin: 0; border: none; text-align: center; cursor: default; margin: 0 auto;">
+            <input type="text" id="inverter_battery" name="battery_volts" value="0v" readonly="">
             <h4>Volts</h4>
 
             <hr>
@@ -220,7 +171,7 @@
 
             <div class="backup-time">
             <h3>Your Available<br>Battery Back Up Time<br>▾</h3>
-            <input type="text" id="backup-time" value="0" readonly="" style="font-family: poppins, lato, verdana; width: 200px; color: #dd3333; font-size: 28px; font-weight: 400; margin: 0; border: none; text-align: center; cursor: default; margin: 0 auto;">
+            <input type="text" id="backup-time" name="backup_time" value="0" readonly="">
             <h4>Hours</h4>
             <i class="note"></i>
 
@@ -230,29 +181,32 @@
                 to attain this backup time.
             </p>
             </div>
-
+            
             <hr>
 
-            <div class="etimate-price" style="display:none;">
-            <h3>Estimated <br>Price<br></h3>
-            <input type="text" id="etimate-price" value="NGN 0.00" readonly="" style="font-family: poppins, lato, verdana; width: 200px; color: #dd3333; font-size: 18px; font-weight: 400; margin: 0; border: none; text-align: center;">
-            <h4>Naira </h4>
-            </div>
-
-            <hr style="display:none;">
-
             <div class="client_form">
-            <input required="" type="text" name="fullname" placeholder="Enter Full Name here" style="font-family: poppins, lato, verdana; width: 100%; padding: 12px 20px; margin: 8px 0; box-sizing: border-box;">
-            <input required="" type="email" name="email" placeholder="Enter Email Address" style="font-family: poppins, lato, verdana; width: 100%; padding: 12px 20px; margin: 8px 0; box-sizing: border-box;">
-            <input required="" type="tel" name="mobile" class="num" placeholder="Enter Mobile Number" style="font-family: poppins, lato, verdana; width: 100%; padding: 12px 20px; margin: 8px 0; box-sizing: border-box;">
-            <textarea name="location" required="" placeholder="Enter Your Address" style="font-family: poppins, lato, verdana; width: 100%; padding: 12px 20px; margin: 8px 0; box-sizing: border-box;"></textarea>
-            <button type="submit" style="font-family: poppins, lato, verdana; border-radius: 9px; border: 1px solid #1a76af; background-color: transparent; /* Green */ color: #1a76af; padding: 15px 32px; text-align: center; display: inline-block; font-size: 16px;">Request Quote</button>
+            <input required="" type="text" name="fullname" placeholder="Enter Full Name">
+            <input required="" type="email" name="email" placeholder="Enter Email Address">
+            <input required="" type="tel" name="mobile" placeholder="Enter Mobile Number">
+            <textarea name="address" required="" placeholder="Enter Your Address"></textarea>
+            <button type="submit" class="btn-quote">Request Quote</button>
 
             </div>
-
-        </form>
+            <input type="hidden" id="selected_appliances_hidden" name="selected_appliances">
         </div>
     </div>
 </div>
+</form>
+
+<script>
+    // Ensure selected_appliances is populated on form submit (before any other handler)
+    document.addEventListener('DOMContentLoaded', function() {
+        var form = document.getElementById('inverter_load_form');
+        if (form) {
+            // Remove any existing onsubmit to avoid duplication
+            form.onsubmit = null;
+        }
+    });
+</script>
 
 <script src="{% static 'js/calculator/house_power_appliance_cal.js' %}"></script>

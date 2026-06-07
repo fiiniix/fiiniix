@@ -1,0 +1,16 @@
+{% extends "staffpages/base_admin.html" %}
+{% block title %}Confirm Delete{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="content container-fluid">
+    <div class="card"><div class="card-body">
+      <h4>Confirm delete {{ type }}</h4>
+      <p>Are you sure you want to delete: <strong>{{ object }}</strong> ?</p>
+      <form method="post">{% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, delete</button>
+        <a href="javascript:history.back()" class="btn btn-link">Cancel</a>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

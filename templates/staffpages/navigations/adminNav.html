@@ -1,4 +1,4 @@
-{%  load static %}
+{% load static %}
 
 
 <div class="header" style="background-color: rgb(13 202 240) !important;">
@@ -31,7 +31,7 @@
     </div>
 
     <a class="mobile_btn" id="mobile_btn">
-    <i class="fa fa-bars"></i>
+        <i class="fa fa-bars"></i>
     </a>
 
 
@@ -39,7 +39,8 @@
 
         <li class="nav-item dropdown noti-dropdown">
             <a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
-                <i class="fa fa-bell"></i> <span class="badge badge-pill">3</span>
+                <i class="fa fa-bell"></i> <span id="staff-notification-count" class="badge badge-pill"
+                    style="display: none;">0</span>
             </a>
             <div class="dropdown-menu notifications">
                 <div class="topnav-dropdown-header">
@@ -47,55 +48,14 @@
                     <a href="javascript:void(0)" class="clear-noti"> Clear All </a>
                 </div>
                 <div class="noti-content">
-                    <ul class="notification-list">
-                        <li class="notification-message">
+                    <ul id="staff-notification-list" class="notification-list">
+                        <li id="staff-notification-empty" class="notification-message">
                             <a href="#">
                                 <div class="media d-flex">
-                                    <span class="avatar avatar-sm flex-shrink-0">
-                                        <img class="avatar-img rounded-circle" alt="User Image" src="assets/img/profiles/avatar-02.jpg">
-                                    </span>
                                     <div class="media-body flex-grow-1">
-                                        <p class="noti-details"><span class="noti-title">Carlson Tech</span> has approved <span class="noti-title">your estimate</span></p>
-                                        <p class="noti-time"><span class="notification-time">4 mins ago</span></p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="notification-message">
-                            <a href="#">
-                                <div class="media d-flex">
-                                    <span class="avatar avatar-sm flex-shrink-0">
-                                        <img class="avatar-img rounded-circle" alt="User Image" src="assets/img/profiles/avatar-11.jpg">
-                                    </span>
-                                    <div class="media-body flex-grow-1">
-                                        <p class="noti-details"><span class="noti-title">International Software Inc</span> has sent you a invoice in the amount of <span class="noti-title">$218</span></p>
-                                        <p class="noti-time"><span class="notification-time">6 mins ago</span></p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="notification-message">
-                            <a href="#">
-                                <div class="media d-flex">
-                                    <span class="avatar avatar-sm flex-shrink-0">
-                                        <img class="avatar-img rounded-circle" alt="User Image" src="assets/img/profiles/avatar-17.jpg">
-                                    </span>
-                                    <div class="media-body flex-grow-1">
-                                        <p class="noti-details"><span class="noti-title">John Hendry</span> sent a cancellation request <span class="noti-title">Apple iPhone XR</span></p>
-                                        <p class="noti-time"><span class="notification-time">8 mins ago</span></p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="notification-message">
-                            <a href="#">
-                                <div class="media d-flex">
-                                    <span class="avatar avatar-sm flex-shrink-0">
-                                        <img class="avatar-img rounded-circle" alt="User Image" src="assets/img/profiles/avatar-13.jpg">
-                                    </span>
-                                    <div class="media-body flex-grow-1">
-                                        <p class="noti-details"><span class="noti-title">Mercury Software Inc</span> added a new product <span class="noti-title">Apple MacBook Pro</span></p>
-                                        <p class="noti-time"><span class="notification-time">12 mins ago</span></p>
+                                        <p class="noti-details"><span class="noti-title">No new notifications</span></p>
+                                        <p class="noti-time"><span class="notification-time">Waiting for updates</span>
+                                        </p>
                                     </div>
                                 </div>
                             </a>
@@ -111,7 +71,8 @@
 
         <li class="nav-item dropdown has-arrow">
             <a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
-                <span class="user-img"><img class="rounded-circle" src="assets/img/profiles/avatar-01.jpg" width="31" alt="{{ user }}"></span>
+                <span class="user-img"><img class="rounded-circle" src="assets/img/profiles/avatar-01.jpg" width="31"
+                        alt="{{ user }}"></span>
             </a>
             <div class="dropdown-menu">
                 <div class="user-header">
@@ -120,12 +81,14 @@
                     </div>
                     <div class="user-text">
                         <h6>{{ user }} </h6>
-                        <a href="{% url 'admin:index' %}"><p class="text-muted mb-0">Administrator</p></a>
+                        <a href="{% url 'admin:index' %}">
+                            <p class="text-muted mb-0">Administrator</p>
+                        </a>
                     </div>
                 </div>
-                    <a class="dropdown-item" href="general.html">My Profile</a>
-                    <a class="dropdown-item" href="general.html">Account Settings</a>
-                    <a class="dropdown-item" href="{% url 'authentication:logout' %}">Logout</a>
+                <a class="dropdown-item" href="general.html">My Profile</a>
+                <a class="dropdown-item" href="general.html">Account Settings</a>
+                <a class="dropdown-item" href="{% url 'authentication:logout' %}">Logout</a>
             </div>
         </li>
     </ul>
@@ -138,85 +101,50 @@
             <ul>
                 <li class="menu-title">
                 </li>
-                    <li class="active">
-                        <a href="{% url 'staffpage:staff_area' %}"><i class="fe fe-home"></i> <span>Dashboard</span></a>
-                    </li>
-                    <li class="submenu">
-                        <a href="#"><i class="fe fe-users"></i> <span> Users</span> <span class="menu-arrow"></span></a>
-                        <ul style="display: none;">
-                            <li><a href="{% url 'staffpage:staff_area' %}">Users</a></li>
-                            <li><a href="">Blocked User</a></li>
-                            <li><a href="">Report User</a></li>
-                        </ul>
-                    </li>
-                    <li class="submenu">
-                        <a href="#"><i class="fe fe-sync"></i> <span> Payment </span> <span class="menu-arrow"></span></a>
-                        <ul style="display: none;">
-                            <li><a href="{% url 'staffpage:payment' %}"> All Payment </a></li>
-                            <li><a href="#"> Successful Payment </a></li>
-                        </ul>
-                    </li>
-                    <li class="submenu">
-                        <a href="#"><i class="fe fe-gear"></i> <span> Settings </span> <span class="menu-arrow"></span></a>
-                        <ul style="display: none;">
-                            <li><a href="">General</a></li>
-                            <li><a href="">Admob </a></li>
-                            <li><a href="">Sinch Settings </a></li>
-                            <li><a href="">Firebase Settings </a></li>
-                        </ul>
-                    </li>
-                    <!--<li>
-                        <a href=""><i class="fe fe-file"></i> <span>Payment</span></a>
-                    </li>
-                    <li>
-                        <a href="vector-maps.html"><i class="fe fe-map"></i> <span>Vector Maps</span></a>
-                    </li>
-                    <li>
-                        <a href="components.html"><i class="fe fe-vector"></i> <span>Components</span></a>
-                    </li>
-                    <li class="submenu">
-                        <a href="#"><i class="fe fe-layout"></i> <span> Forms <span class="menu-arrow"></span></span></a>
-                        <ul style="display: none;">
-                            <li><a href="form-basic-inputs.html">Basic Inputs</a></li>
-                            <li><a href="form-input-groups.html">Input Groups</a></li>
-                            <li><a href="form-horizontal.html">Horizontal Form</a></li>
-                            <li><a href="form-vertical.html">Vertical Form </a></li>
-                            <li><a href="form-mask.html">Form Mask</a></li>
-                            <li><a href="form-validation.html">Form Validation </a></li>
-                        </ul>
-                    </li>
-                    <li class="submenu">
-                        <a href="#"><i class="fe fe-table"></i> <span> Tables <span class="menu-arrow"></span></span></a>
-                        <ul style="display: none;">
-                            <li><a href="tables-basic.html">Basic Tables </a></li>
-                            <li><a href="data-tables.html">Data Table </a></li>
-                        </ul>
-                    </li>
-                    <li class="submenu">
-                        <a href="javascript:void(0);"><i class="fe fe-code"></i> <span>Multi Level</span> <span class="menu-arrow"></span></a>
-                        <ul style="display: none;">
-                            <li class="submenu">
-                                <a href="javascript:void(0);"> <span>Level 1</span> <span class="menu-arrow"></span></a>
-                                <ul style="display: none;">
-                                    <li><a href="javascript:void(0);"><span>Level 2</span></a></li>
-                                    <li class="submenu">
-                                        <a href="javascript:void(0);"> <span> Level 2</span> <span class="menu-arrow"></span></a>
-                                        <ul style="display: none;">
-                                            <li><a href="javascript:void(0);">Level 3</a></li>
-                                            <li><a href="javascript:void(0);">Level 3</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="javascript:void(0);"> <span>Level 2</span></a></li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"> <span>Level 1</span></a>
-                            </li>
-                        </ul>
-                    </li>-->
+                <li class="active">
+                    <a href="{% url 'staffpage:staff_area' %}"><i class="fe fe-home"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="submenu">
+                    <a href="#"><i class="fe fe-users"></i> <span> Users</span> <span class="menu-arrow"></span></a>
+                    <ul style="display: none;">
+                        <li><a href="{% url 'staffpage:manage_staff' %}">Staff</a></li>
+                        <li><a href="{% url 'staffpage:staff_area' %}">Users</a></li>
+                        <li><a href="{% url 'staffpage:users_list' %}">Customer list</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="{% url 'chat:staff_inbox' %}"><i class="fe fe-comments"></i> <span>Customer
+                            Messages</span></a>
+                </li>
+                <li>
+                    <a href="{% url 'staffpage:contact_messages' %}"><i class="fe fe-mail"></i> <span>Contact Messages</span></a>
+                </li>
+                <li>
+                    <a href="{% url 'staffpage:quote_requests' %}"><i class="fe fe-file-text"></i> <span>Quote Requests</span></a>
+                </li>
+                <li class="submenu">
+                    <a href="#"><i class="fe fe-sync"></i> <span> Payment </span> <span class="menu-arrow"></span></a>
+                    <ul style="display: none;">
+                        <li><a href="{% url 'staffpage:payment' %}"> All Transactions </a></li>
+                        <li><a href="{% url 'staffpage:payment' %}?status=success"> Successful Payment </a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#"><i class="fe fe-map"></i> <span> Logistics </span> <span class="menu-arrow"></span></a>
+                    <ul style="display: none;">
+                        <li><a href="{% url 'staffpage:payment' %}?logistics_status=processing"> Processing </a></li>
+                        <li><a href="{% url 'staffpage:payment' %}?logistics_status=dispatched"> Dispatched </a></li>
+                        <li><a href="{% url 'staffpage:payment' %}?logistics_status=in_transit"> In Transit </a></li>
+                        <li><a href="{% url 'staffpage:payment' %}?logistics_status=delivered"> Delivered </a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#"><i class="fe fe-gear"></i> <span> Settings </span> <span class="menu-arrow"></span></a>
+                    <ul style="display: none;">
+                        <li><a href="">General</a></li>
+                    </ul>
+                </li>
             </ul>
         </div>
     </div>
 </div>
-
-

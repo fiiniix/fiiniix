@@ -14,12 +14,12 @@ from pathlib import Path
 import os
 from datetime import timedelta
 from dotenv import load_dotenv
+import django.db.models.options as options
+options.DEFAULT_NAMES = options.DEFAULT_NAMES + ('index_together',)
 
 # Load environment variables from .env file
-#project_folder = os.path.expanduser('~/fiiniixtechDeploy')
-#load_dotenv()
+load_dotenv()
 
-AUTH_USER_MODEL = 'fiiniixtech.User'  # Custom User Model
 SESSION_COOKIE_AGE = 1800  # 30 min auto logout
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_SAVE_EVERY_REQUEST = True
@@ -31,9 +31,9 @@ EMAIL_HOST = "smtp.zoho.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False #Don't enable both TLS and SSL
-EMAIL_HOST_USER = "gbemileke.olaniran@fiiniix.tech"
-EMAIL_HOST_PASSWORD = "BfG1cNfmhhc3"
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER   # optional
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'gbemileke.olaniran@fiiniix.com')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
 
 #from threading import local
 #import django_heroku
@@ -52,17 +52,16 @@ AUTH_USER_MODEL = 'authentication.User'
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0z@--4!_!-$@$as!+&4p%!**q&qwu6wb@u@-4ue86#_%-z)-=b'
-#SECRET_KEY = os.getenv('SECRET_KEY')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-0z@--4!_!-$@$as!+&4p%!**q&qwu6wb@u@-4ue86#_%-z)-=b')
 FLW_SECRET_KEY = os.getenv('FLW_SECRET_KEY')
 PAYSTACK_PUBLIC_KEY = os.getenv('PAYSTACK_PUBLIC_KEY')
 PAYSTACK_SECRET_KEY = os.getenv('PAYSTACK_SECRET_KEY')
 PAYSTACK_BASE_URL = 'https://api.paystack.co'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() in ('true', '1', 't')
 
-ALLOWED_HOSTS = ['68.168.218.163', 'www.fiiniix.com', 'fiiniix.com']
+ALLOWED_HOSTS = ['68.168.218.163', 'www.fiiniix.com', 'fiiniix.com','localhost', '127.0.0.1', '192.168.1.185', '192.168.42.240']
 
 
 # Application definition
@@ -123,26 +122,29 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'fiiniixtech.wsgi.application'
+
 #ASGI_APPLICATION = 'fiiniixtech.routing.application'
 ASGI_APPLICATION = 'fiiniixtech.asgi.application'
+WSGI_APPLICATION = 'fiiniixtech.wsgi.application'
 
-#channels server
-'''
-CHANNEL_LAYERS = {
-    'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
-        'CONFIG': {
-            'host': [('0.0.0.0', 6379)],
+# Channels server
+REDIS_URL = os.getenv('REDIS_URL', 'redis://127.0.0.1:6379')
+
+if DEBUG:
+    CHANNEL_LAYERS = {
+        'default': {
+            'BACKEND': 'channels.layers.InMemoryChannelLayer',
         },
-    },
-}
-'''
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer"
     }
-}
+else:
+    CHANNEL_LAYERS = {
+        'default': {
+            'BACKEND': 'channels_redis.core.RedisChannelLayer',
+            'CONFIG': {
+                'hosts': [REDIS_URL],
+            },
+        },
+    }
 
 
 # Database
@@ -209,7 +211,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'),] # work in windows and AWS
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field

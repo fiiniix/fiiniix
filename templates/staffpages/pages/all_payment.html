@@ -1,114 +1,124 @@
 {% extends "staffpages/base_admin.html" %}
-{%  load static %}
-{% block title %}Staff{% endblock %}
+{% load static %}
+{% block title %}Transactions{% endblock %}
 {% block content %}
 
-
 <div class="main-wrapper">
-
     {% include 'staffpages/navigations/adminNav.html' %}
 
     <div class="page-wrapper">
         <div class="content container-fluid">
-            <div class="row">
-                <div class="col-xl-4 col-sm-4 col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="dash-widget-header">
-                                <span class="dash-widget-icon bg-primary">
-                                    <i class="fe fe-users"></i>
-                                </span>
-                                <div class="dash-count">
-                                    <a href="#" class="count-title">User Count</a>
-                                    <a href="#" class="count"> 10,320</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-sm-4 col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="dash-widget-header">
-                                <span class="dash-widget-icon bg-warning">
-                                    <i class="fe fe-phone"></i>
-                                </span>
-                                <div class="dash-count">
-                                    <a href="#" class="count-title">Call Duration</a>
-                                    <a href="#" class="count"> 14,628</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-sm-4 col-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="dash-widget-header">
-                                <span class="dash-widget-icon bg-danger">
-                                    <i class="fe fe-comments"></i>
-                                </span>
-                                <div class="dash-count">
-                                    <a href="#" class="count-title">Chat Count</a>
-                                    <a href="#" class="count"> 2,980</a>
-                                </div>
-                            </div>
-                        </div>
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Customer Transactions</h3>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'staffpage:staff_area' %}">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Transactions</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12 d-flex">
 
-                    <div class="card card-table flex-fill">
-                        <div class="card-header">
-                            <h4 class="card-title float-start">User List</h4>
-                            <div class="table-search float-end">
-                                <input type="text" class="form-control" placeholder="Search">
-                                <button class="btn" type="submit"><i class="fa fa-search"></i></button>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                                <div class="table-responsive no-radius">
-                                    <table class="table table-hover table-center">
-                                        <thead>
-                                            <tr>
-                                                <th>User Id</th>
-                                                <th>User Name</th>
-                                                <th>item purchase</th>
-                                                <th class="text-center">Total Amount</th>
-                                                <th class="text-center">Date</th>
-                                                <th class="text-end">Reference No</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {% for pay in payment %}
-                                            <tr>
-                                                <td class="text-nowrap">
-                                                    <div class="font-weight-600">{{pay.id}}</div>
-                                                </td>
-                                                <td class="text-nowrap">{{pay.email}}</td>
-                                                <td class="text-nowrap">{{pay.basket_item}}</td>
-                                                <td class="text-center">{{pay.total_amount}}</td>
-                                                <td class="text-center">{{pay.created_at}}</td>
-
-                                                <td class="text-end">
-                                                    <div class="font-weight-600 text-success">{{pay.reference}}</div>
-                                                </td>
-                                            </tr>
-                                            {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </div>
-                        </div>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
+                {% endfor %}
+            {% endif %}
 
+            <div class="card">
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-lg-4 col-md-6">
+                            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search email, reference, tracking no">
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <select name="status" class="form-control">
+                                <option value="">All payment statuses</option>
+                                {% for value, label in payment_status_choices %}
+                                    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <select name="logistics_status" class="form-control">
+                                <option value="">All logistics statuses</option>
+                                {% for value, label in logistics_status_choices %}
+                                    <option value="{{ value }}" {% if selected_logistics_status == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-6">
+                            <button type="submit" class="btn btn-primary w-100">Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card card-table">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">All Transactions</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive no-radius">
+                        <table class="table table-hover table-center">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Payment</th>
+                                    <th>Logistics</th>
+                                    <th>Tracking</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pay in payment %}
+                                    <tr>
+                                        <td>
+                                            <div class="font-weight-600">{{ pay.email }}</div>
+                                            <small class="text-muted">{{ pay.first_name|default:pay.user.get_full_name }}</small>
+                                        </td>
+                                        <td>{{ pay.total_amount }}</td>
+                                        <td>
+                                            <span class="badge {% if pay.status == 'success' or pay.status == 'successful' %}bg-success{% elif pay.status == 'failed' %}bg-danger{% else %}bg-warning{% endif %}">
+                                                {{ pay.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge {% if pay.logistics_status == 'delivered' %}bg-success{% elif pay.logistics_status == 'cancelled' or pay.logistics_status == 'returned' %}bg-danger{% else %}bg-info{% endif %}">
+                                                {{ pay.get_logistics_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if pay.tracking_number %}
+                                                <div>{{ pay.tracking_number }}</div>
+                                                <small class="text-muted">{{ pay.courier_name|default:"Courier not set" }}</small>
+                                            {% else %}
+                                                <span class="text-muted">Not assigned</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ pay.created_at|date:"M d, Y H:i" }}</td>
+                                        <td class="text-end">
+                                            <a href="{% url 'staffpage:payment_detail' pay.id %}" class="btn btn-sm btn-primary">Manage</a>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">No transactions found.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
 </div>
-
 
 {% endblock %}

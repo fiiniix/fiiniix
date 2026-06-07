@@ -806,6 +806,27 @@
     }
 
 
+    // Helper to populate selected_appliances hidden field before submit
+    function populateSelectedAppliances() {
+        let details = [];
+        document.querySelectorAll('.gadget-row.selected').forEach(row => {
+            let name = row.querySelector('span')?.innerText;
+            let qtyInput = row.querySelector('input[type="number"]');
+            let loadInput = row.querySelector('input[readonly]');
+            if (qtyInput && loadInput) {
+                let qty = qtyInput.value;
+                let load = loadInput.value;
+                if (parseFloat(qty) > 0) {
+                    details.push(`${name} (Qty: ${qty}, Power: ${load}W)`);
+                }
+            }
+        });
+        var hiddenField = document.getElementById('selected_appliances_hidden');
+        if (hiddenField) {
+            hiddenField.value = details.length > 0 ? details.join('; ') : "No items selected";
+        }
+    }
+
     // Total load calculator
     function calcTotalLoad() {
       var total = 0;
@@ -826,37 +847,42 @@
         batt_price = 245000;
       }else{
         batt_price = 0;
-        loadPrice.value = `Battery Unavailable`;
+        if (loadPrice) { loadPrice.value = `Battery Unavailable`; }
         return;
       }
 
       if(totalLoad.value >= 700 && rating.value >= 1500 && rating.value < 2000){
         batteryVolt.value = `2 Battery 24v`;
 
-        if(rating.value >= 1400 && rating.value < 1550){
-          loadPrice.value = `NGN ${Number(batt_price + 128000).toLocaleString()}`;
-        }else{
-          loadPrice.value = `NGN ${Number(batt_price + 128000).toLocaleString()}`;
+        if(loadPrice) {
+          if(rating.value >= 1400 && rating.value < 1550){
+            loadPrice.value = `NGN ${Number(batt_price + 128000).toLocaleString()}`;
+          }else{
+            loadPrice.value = `NGN ${Number(batt_price + 128000).toLocaleString()}`;
+          }
         }
       }else if(totalLoad.value >= 730 && rating.value >= 1500){
         batteryVolt.value = `4 Battery 48v`;
-        if(rating.value >= 2200 && rating.value < 7400){
-          loadPrice.value = `NGN ${Number(batt_price + 933000).toLocaleString()}`;
-        }else if(rating.value >= 7400 && rating.value < 9900){
-          loadPrice.value = `NGN ${Number(batt_price + 1261000).toLocaleString()}`;
-        }else{
-          loadPrice.value = `NGN ${Number(batt_price + 1512000).toLocaleString()}`;
+        if(loadPrice) {
+          if(rating.value >= 2200 && rating.value < 7400){
+            loadPrice.value = `NGN ${Number(batt_price + 933000).toLocaleString()}`;
+          }else if(rating.value >= 7400 && rating.value < 9900){
+            loadPrice.value = `NGN ${Number(batt_price + 1261000).toLocaleString()}`;
+          }else{
+            loadPrice.value = `NGN ${Number(batt_price + 1512000).toLocaleString()}`;
+          }
         }
       }else{
         batteryVolt.value = `1 Battery 12v`;
-        if(rating.value >= 0 && rating.value < 890){
-          loadPrice.value = `NGN ${Number(batt_price + 120000).toLocaleString()}`;
-        }else if(rating.value >= 890 && rating.value < 1050){
-          loadPrice.value = `NGN ${Number(batt_price + 91000).toLocaleString()}`;
-        }else{
-          loadPrice.value = `NGN ${Number(batt_price + 117000).toLocaleString()}`;
+        if(loadPrice) {
+          if(rating.value >= 0 && rating.value < 890){
+            loadPrice.value = `NGN ${Number(batt_price + 120000).toLocaleString()}`;
+          }else if(rating.value >= 890 && rating.value < 1050){
+            loadPrice.value = `NGN ${Number(batt_price + 91000).toLocaleString()}`;
+          }else{
+            loadPrice.value = `NGN ${Number(batt_price + 117000).toLocaleString()}`;
+          }
         }
-
       }
     }
 
@@ -875,59 +901,48 @@
         formData.append("battery", batteryVolt.value);
         formData.append("capacity", batteryCapacity.value);
         formData.append("backup", backupTime.value);
-        formData.append("price", loadPrice.value);
+        if (loadPrice) { formData.append("price", loadPrice.value); }
 
-        Swal.fire({
-          title: 'Please Wait!',
-          text: 'Your request is currently being processed.',
-          allowOutsideClick: false,
-          allowEscapeKey: false,
-          timerProgressBar: true,
-          didOpen: () => {
-            Swal.showLoading()
-          }
-        });
+        // Show loading UI; gracefully fall back if SweetAlert (`Swal`) is not available
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: 'Please Wait!',
+            text: 'Your request is currently being processed.',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            timerProgressBar: true,
+            didOpen: () => { Swal.showLoading(); }
+          });
+        } else {
+          try { console.info('Submitting form...'); } catch (e) {}
+        }
 
-        postForm('https://elhadjseck.com/luminous-load-calculator/inverter-form.php', formData).then((resp) => {
+        // Submit to site's form action so Django receives the POST and saves the quote.
+        (async function(){
+          // small delay so the user sees the loading UI briefly
+          await new Promise(resolve => setTimeout(resolve, 600));
+          // Populate selected_appliances field before native submit
+          populateSelectedAppliances();
           btn_submit.disabled = false;
           readOnly(mee, false);
-          Swal.close();
+          if (typeof Swal !== 'undefined') { Swal.close(); }
+          mee.submit();
+        })();
 
-          if (resp.status == true) {
-            Swal.fire({
-              title: 'Successful!',
-              text: 'We appreciate you taking the time to complete this form, and we will get in touch with you as soon as we can.',
-              icon: 'success',
-              allowOutsideClick: false,
-              allowEscapeKey: false
-            });
-            mee.reset();
-
-          }else{
-            Swal.fire({
-              title: 'Oh Sorry!',
-              text: 'There appeared to be a problem while processing your request; try again',
-              footer: 'Please refresh your browser',
-              icon: 'erorr',
-              confirmButtonText: 'Return',
-              confirmButtonColor: "#d33",
-              allowOutsideClick: false,
-              allowEscapeKey: false
-            });
-          }
-        });
-
-      }else{
-        Swal.fire({
-          title: 'Oh Sorry!',
-          text: 'We apologize, but you have not yet completed the necessary fields.',
-          footer: 'Please complete all form fields',
-          icon: 'warning',
-          confirmButtonText: 'Return',
-          confirmButtonColor: "#d33",
-          allowOutsideClick: false,
-          allowEscapeKey: false
-        });
-
+      } else {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: 'Oh Sorry!',
+            text: 'We apologize, but you have not yet completed the necessary fields.',
+            footer: 'Please complete all form fields',
+            icon: 'warning',
+            confirmButtonText: 'Return',
+            confirmButtonColor: "#d33",
+            allowOutsideClick: false,
+            allowEscapeKey: false
+          });
+        } else {
+          alert('Please complete all form fields');
+        }
       }
     });

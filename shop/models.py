@@ -6,12 +6,13 @@ from authentication.models import User
 from django.urls import reverse
 from phonenumber_field.modelfields import PhoneNumberField
 from django_countries.fields import CountryField
+from fiiniixtech.validators import validate_image_file
 
 
 class Category(models.Model):
 	name = models.CharField(max_length=255, db_index=True)
 	slug = models.SlugField(max_length=255, unique=True)
-	image = models.ImageField(upload_to='shop/catergory/', blank=True)
+	image = models.ImageField(upload_to='shop/catergory/', blank=True, validators=[validate_image_file])
 	description = models.TextField(blank=True)
 
 
@@ -63,9 +64,9 @@ class Product(models.Model):
 	year_of_production = models.DateTimeField()
 	description = models.TextField(blank=True)
 	description2 = models.TextField(blank=True)
-	image = models.ImageField(upload_to='shop/products/', default='Images/default.jpg')
-	image2 = models.ImageField(upload_to='shop/products/', blank=True)
-	image3 = models.ImageField(upload_to='shop/products/', blank=True)
+	image = models.ImageField(upload_to='shop/products/', default='Images/default.jpg', validators=[validate_image_file])
+	image2 = models.ImageField(upload_to='shop/products/', blank=True, validators=[validate_image_file])
+	image3 = models.ImageField(upload_to='shop/products/', blank=True, validators=[validate_image_file])
 	price = models.DecimalField(max_digits=16, decimal_places=2)
 	puchase_price = models.DecimalField(max_digits=16,  decimal_places=2)
 	sell_price = models.DecimalField(max_digits=16,  decimal_places=2)

@@ -1,0 +1,149 @@
+{% extends "staffpages/base_admin.html" %}
+{% load static %}
+{% block title %}Manage Transaction{% endblock %}
+{% block content %}
+
+<div class="main-wrapper">
+    {% include 'staffpages/navigations/adminNav.html' %}
+
+    <div class="page-wrapper">
+        <div class="content container-fluid">
+            <div class="page-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="page-title">Manage Transaction</h3>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'staffpage:staff_area' %}">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'staffpage:payment' %}">Transactions</a></li>
+                            <li class="breadcrumb-item active">#{{ payment.id }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Purchased Items</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Type</th>
+                                            <th>Manufacturer</th>
+                                            <th>Qty</th>
+                                            <th>Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in basket_items %}
+                                            <tr>
+                                                <td>{{ item.product_name }}</td>
+                                                <td>{{ item.product_type }}</td>
+                                                <td>{{ item.manufacturer }}</td>
+                                                <td>{{ item.quantity }}</td>
+                                                <td>{{ item.price }}</td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-4">No item details were stored for this transaction.</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Customer and Payment</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Customer</label>
+                                    <strong>{{ payment.user.get_full_name|default:payment.first_name|default:payment.email }}</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Email</label>
+                                    <strong>{{ payment.email }}</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Amount</label>
+                                    <strong>{{ payment.total_amount }}</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Payment Provider</label>
+                                    <strong>{{ payment.payment_company_use|default:"Not set" }}</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Payment Reference</label>
+                                    <strong>{{ payment.refs_pay|default:payment.reference }}</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="text-muted d-block">Created</label>
+                                    <strong>{{ payment.created_at|date:"M d, Y H:i" }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Fulfillment</h4>
+                        </div>
+                        <div class="card-body">
+                            <form method="post">
+                                {% csrf_token %}
+
+                                {% for field in form %}
+                                    <div class="form-group mb-3">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}
+                                        {% if field.errors %}
+                                            <div class="text-danger small">{{ field.errors|striptags }}</div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+
+                                <button type="submit" class="btn btn-primary w-100">Save Transaction</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Tracking Summary</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2"><strong>Status:</strong> {{ payment.get_logistics_status_display }}</p>
+                            <p class="mb-2"><strong>Courier:</strong> {{ payment.courier_name|default:"Not assigned" }}</p>
+                            <p class="mb-2"><strong>Tracking No:</strong> {{ payment.tracking_number|default:"Not assigned" }}</p>
+                            {% if payment.tracking_url %}
+                                <a href="{{ payment.tracking_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">Open Tracking Link</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

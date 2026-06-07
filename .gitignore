@@ -3,3 +3,15 @@
 *.db
 
 .env
+cmdline_out.txt
+daphne_pid.txt
+django_runserver.log
+daphne_runserver.log
+migration_status.txt
+netstat_out.txt
+tmp_check_asgi.py
+tmp_ws_auth_test.py
+tmp_ws_test.py
+start_daphne_windows.bat
+db.sqlite3
+media/

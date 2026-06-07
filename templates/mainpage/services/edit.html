@@ -1,0 +1,436 @@
+  <span class="heading2">Load</span>
+                </div>
+                <div class="gadgets">
+                    <div class="gadget-row active" onclick="selectBulb(); totalBulbLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row bulb" onclick="selectBulb(); totalBulbLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Incandescent Bulb</span>
+                        <input type="number" min="0" id="bulb-qty" placeholder="Qty" onchange="totalBulbLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="bulb-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalBulbLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="bulb-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectTlight(); totalTlightLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row tlight" onclick="selectTlight(); totalTlightLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Tube Light</span>
+                        <input type="number" min="0" id="tlight-qty" placeholder="Qty" onchange="totalTlightLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tlight-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTlightLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tlight-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectLedlamp(); totalLedlampLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row ledlamp" onclick="selectLedlamp(); totalLedlampLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LED Lamp</span>
+                        <input type="number" min="0" id="ledlamp-qty" placeholder="Qty" onchange="totalLedlampLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="ledlamp-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalLedlampLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="ledlamp-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectFan(); totalFanLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row fan" onclick="selectFan(); totalFanLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fan</span>
+                        <input type="number" min="0" id="fan-qty" placeholder="Qty" onchange="totalFanLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fan-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFanLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fan-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectMsystem(); totalMsystemLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row msystem" onclick="selectMsystem(); totalMsystemLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Music System</span>
+                        <input type="number" min="0" id="msystem-qty" placeholder="Qty" onchange="totalMsystemLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="msystem-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalMsystemLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="msystem-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectTvone(); totalTvoneLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row tvone" onclick="selectTvone(); totalTvoneLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LCD/LED TV (< 42")</span>
+                        <input type="number" min="0" id="tvone-qty" placeholder="Qty" onchange="totalTvoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTvoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvone-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectTvtwo(); totalTvtwoLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row tvtwo" onclick="selectTvtwo(); totalTvtwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>LCD/LED TV (> 42")</span>
+                        <input type="number" min="0" id="tvtwo-qty" placeholder="Qty" onchange="totalTvtwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvtwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalTvtwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="tvtwo-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectDesktop(); totalDesktopLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row desktop" onclick="selectDesktop(); totalDesktopLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Desktop Computer</span>
+                        <input type="number" min="0" id="desktop-qty" placeholder="Qty" onchange="totalDesktopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="desktop-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalDesktopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="desktop-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectLaptop(); totalLaptopLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row laptop" onclick="selectLaptop(); totalLaptopLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Laptop</span>
+                        <input type="number" min="0" id="laptop-qty" placeholder="Qty" onchange="totalLaptopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="laptop-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalLaptopLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="laptop-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectFridgeone(); totalFridgeoneLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row fridgeone" onclick="selectFridgeone(); totalFridgeoneLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (165-250Ltr)</span>
+                        <input type="number" min="0" id="fridgeone-qty" placeholder="Qty" onchange="totalFridgeoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgeone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgeoneLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgeone-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectFridgetwo(); totalFridgetwoLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row fridgetwo" onclick="selectFridgetwo(); totalFridgetwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (250-350Ltr)</span>
+                        <input type="number" min="0" id="fridgetwo-qty" placeholder="Qty" onchange="totalFridgetwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgetwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgetwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgetwo-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectFridgethree(); totalFridgethreeLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row fridgethree" onclick="selectFridgethree(); totalFridgethreeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (350-450Ltr)</span>
+                        <input type="number" min="0" id="fridgethree-qty" placeholder="Qty" onchange="totalFridgethreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgethree-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgethreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgethree-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectFridgefour(); totalFridgefourLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row fridgefour" onclick="selectFridgefour(); totalFridgefourLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Fridge (> 450Ltr)</span>
+                        <input type="number" min="0" id="fridgefour-qty" placeholder="Qty" onchange="totalFridgefourLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgefour-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalFridgefourLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="fridgefour-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectAcone(); totalAconeLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row acone" onclick="selectAcone(); totalAconeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 1HP</span>
+                        <input type="number" min="0" id="acone-qty" placeholder="Qty" onchange="totalAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acone-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectInvAcone(); totalInvAconeLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row invacone" onclick="selectInvAcone(); totalInvAconeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Inv AC - 1HP</span>
+                        <input type="number" min="0" id="invacone-qty" placeholder="Qty" onchange="totalInvAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invacone-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalInvAconeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invacone-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectActwo(); totalActwoLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row actwo" onclick="selectActwo(); totalActwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 1.5HP</span>
+                        <input type="number" min="0" id="actwo-qty" placeholder="Qty" onchange="totalActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="actwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="actwo-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectInvActwo(); totalInvActwoLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row invactwo" onclick="selectInvActwo(); totalInvActwoLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Inv AC - 1.5HP</span>
+                        <input type="number" min="0" id="invactwo-qty" placeholder="Qty" onchange="totalInvActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invactwo-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalInvActwoLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="invactwo-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectActhree(); totalActhreeLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row acthree" onclick="selectActhree(); totalActhreeLoad(); calcTotalLoad();">
+                        <i>✓</i><span>AC - 2HP</span>
+                        <input type="number" min="0" id="acthree-qty" placeholder="Qty" onchange="totalActhreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acthree-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalActhreeLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="acthree-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectToaster(); totalToasterLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row toaster" onclick="selectToaster(); totalToasterLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Toaster</span>
+                        <input type="number" min="0" id="toaster-qty" placeholder="Qty" onchange="totalToasterLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="toaster-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalToasterLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="toaster-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectWashingmachine(); totalWashingmachineLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row washingmachine" onclick="selectWashingmachine(); totalWashingmachineLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Washing Machine</span>
+                        <input type="number" min="0" id="washingmachine-qty" placeholder="Qty" onchange="totalWashingmachineLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="washingmachine-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalWashingmachineLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="washingmachine-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectGamingconsole(); totalGamingconsoleLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row gamingconsole" onclick="selectGamingconsole(); totalGamingconsoleLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Gaming Console</span>
+                        <input type="number" min="0" id="gamingconsole-qty" placeholder="Qty" onchange="totalGamingconsoleLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="gamingconsole-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalGamingconsoleLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="gamingconsole-load" placeholder="W" readonly>
+                    </div>
+                    <div class="gadget-row active" onclick="selectMicrowaveoven(); totalMicrowaveovenLoad(); calcTotalLoad();">
+                    <div class="gadget gadget-row microwaveoven" onclick="selectMicrowaveoven(); totalMicrowaveovenLoad(); calcTotalLoad();">
+                        <i>✓</i><span>Microwave Oven</span>
+                        <input type="number" min="0" id="microwaveoven-qty" placeholder="Qty" onchange="totalMicrowaveovenLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="microwaveoven-qty" placeholder="Qty" onclick="event.stopPropagation();" onchange="totalMicrowaveovenLoad(); calcTotalLoad();">
+                        <input type="number" min="0" id="microwaveoven-load" placeholder="W" readonly>
+                    </div>
+                </div>
+
+
+
+<div class="row">
+    <div class="item-left col-xs-12 col-sm-12 col-md-8 col-lg-8">
+        <div class="lc-wrapper">
+            <div class="lc-container">
+                <div class="gadget-header">
+                    <span class="heading">Industrial Equipment</span>
+                    <span class="heading2">Qty</span>
+                    <span class="heading2">Rating</span>
+                </div>
+                <div class="gadgets">
+                    <!-- Three Phase Induction Motor -->
+                    <div class="gadget-row active">
+                        <div>
+                            <i>✓</i><span>3-Phase Induction Motor (kW)</span>
+                            <input type="number" min="0" class="qty" id="ind-motor-qty" value="0" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                            <input type="number" min="0" class="load-input" id="ind-motor-kw" placeholder="kW" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                        </div>
+                        <div>
+                            <!-- Motor Starter Selection -->
+                            <div>
+                                <i>✓</i><span>3-Phase Starter Type</span>
+                                <select class="form-control" id="motor-starter-type" onchange="updateStarterDetails(); calculateIndustrial();" onclick="event.stopPropagation();">
+                                    <option value="DOL">Direct Online (DOL)</option>
+                                    <option value="StarDelta">Star-Delta Starter</option>
+                                    <option value="AutoTransformer">Auto-Transformer Starter</option>
+                                    <option value="SoftStarter">Soft Starter</option>
+                                    <option value="VFD" selected>Variable Frequency Drive (VFD)</option>
+                                    <option value="RotorResistance">Rotor Resistance Starter</option>
+                                </select>
+                            </div>
+                            </div>
+                    </div>    
+                    <!-- Single Phase Induction Motor -->
+                    <div class="gadget-row active">
+                        <div>
+                            <i>✓</i><span>1-Phase Induction Motor (kW)</span>
+                            <input type="number" min="0" class="qty" id="ind-1phase-motor-qty" value="0" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                            <input type="number" min="0" class="load-input" id="ind-1phase-motor-kw" placeholder="kW" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                        </div>
+                            <!-- Single Phase Starter Selection -->
+                        <div>
+                            <i>✓</i><span>1-Phase Starter Type</span>
+                            <select class="form-control" id="motor-1phase-starter-type" onchange="update1PhaseStarterDetails(); calculateIndustrial();" onclick="event.stopPropagation();">
+                                <option value="CapacitorStart" selected>Capacitor-Start</option>
+                                <option value="CapacitorRun">Capacitor-Start, Capacitor-Run</option>
+                                <option value="SplitPhase">Split-Phase (Resistance Start)</option>
+                                <option value="PSC">Permanent Split Capacitor (PSC)</option>
+                                <option value="ShadedPole">Shaded-Pole</option>
+                            </select>
+                        </div>
+                    <div>
+
+                    <!-- Synchronous Motor -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Synchronous Motor (HP)</span>
+                        <input type="number" min="0" class="qty" id="sync-motor-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="sync-motor-hp" placeholder="HP" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Industrial Heater -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Industrial Heater (kW)</span>
+                        <input type="number" min="0" class="qty" id="heater-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="heater-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Industrial Air Conditioning -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Industrial AC / Chiller (kW)</span>
+                        <input type="number" min="0" class="qty" id="ind-ac-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="ind-ac-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Other Industrial Machinery -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Custom Machinery (kW)</span>
+                        <input type="number" min="0" class="qty" id="custom-qty" value="1" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="custom-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+
+
+
+                    <div class="gadget-row active" style="flex-direction: column; align-items: flex-start;">
+                        <div class="row w-100">
+                            <div class="col-md-6 border-end">
+                                <h6 style="color: #0f172a; font-weight: 700;">3-Phase Details:</h6>
+                                <p class="mb-1" style="font-size: 0.85rem;">Current: <strong id="starter-current-display">N/A</strong></p>
+                                <p class="mb-0" style="font-size: 0.85rem;">Torque: <strong id="starter-torque-display">N/A</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 style="color: #0f172a; font-weight: 700;">1-Phase Details:</h6>
+                                <p class="mb-1" style="font-size: 0.85rem;">Current: <strong id="starter-1phase-current-display">N/A</strong></p>
+                                <p class="mb-0" style="font-size: 0.85rem;">Torque: <strong id="starter-1phase-torque-display">N/A</strong></p>
+                            </div>
+                        </div>
+                        
+                        <p class="disclaimer mt-2" style="font-size: 0.7rem; color: #000000;">
+                            * These factors are general and can vary based on specific motor and starter models.
+                        </p>
+                    </div>
+
+
+
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" style="font-weight: 600;">Daily Running Hours:</label>
+                            <input class="form-control" type="number" id="ind-hours" value="8" onchange="calculateIndustrial()">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" style="font-weight: 600;">Peak Sunlight Hours:</label>
+                            <input class="form-control" type="number" id="ind-sun" value="5" onchange="calculateIndustrial()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="item-right col-xs-12 col-sm-12 col-md-4 col-lg-4">
+        <div class="results">
+            <h3>Total Industrial Load<br>▾</h3>
+            <input type="text" id="ind-total-kw" value="0" readonly>
+            <h4>Kilowatts (kW)</h4>
+            <hr>
+
+            <h3>Rec. Industrial Inverter<br>▾</h3>
+            <input type="text" id="ind-inverter" value="0" readonly>
+            <h4>kVA (High Surge)</h4>
+            <hr>
+
+            <h3>Lithium Battery System<br>▾</h3>
+            <input type="text" id="ind-lithium" value="0" readonly>
+            <h4>kWh (@ 90% DOD)</h4>
+            <hr>
+
+            <h3>Solar Array Capacity<br>▾</h3>
+            <input type="text" id="ind-solar" value="0" readonly>
+            <h4>kWp</h4>
+            
+            <p class="disclaimer mt-3">
+                *Calculations include a 3.5x startup safety factor for induction motors.
+            </p>
+            
+            <button type="button" class="btn-quote w-100 mt-3" onclick="location.href='#inverter_load_form'">Request Industrial Quote</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const singlePhaseStarterData = {
+        "CapacitorStart": {
+            currentFactor: 5.0,
+            currentDesc: "4.0 – 5.0x rated power",
+            torqueDesc: "300% – 450% (Highest)"
+        },
+        "CapacitorRun": {
+            currentFactor: 4.0,
+            currentDesc: "3.0 – 4.0x rated power",
+            torqueDesc: "200% – 250% (Very High)"
+        },
+        "SplitPhase": {
+            currentFactor: 8.0,
+            currentDesc: "6.0 – 8.0x rated power",
+            torqueDesc: "150% – 200% (Moderate)"
+        },
+        "PSC": {
+            currentFactor: 3.0,
+            currentDesc: "2.0 – 3.0x rated power",
+            torqueDesc: "30% – 100% (Low)"
+        },
+        "ShadedPole": {
+            currentFactor: 2.0,
+            currentDesc: "1.5 – 2.0x rated power",
+            torqueDesc: "30% – 50% (Lowest)"
+        }
+    };
+
+    const industrialStarterData = {
+        "DOL": {
+            currentFactor: 6.0, // 5 to 7 times full-load current for inverter sizing
+            currentDesc: "5 to 7 times rated full-load current",
+            torqueDesc: "High, typically 1.5 to 2.5 times full-load torque"
+        },
+        "StarDelta": {
+            currentFactor: 2.0, // Reduced to 1/3 of DOL (approx 6 * 1/3 = 2)
+            currentDesc: "Reduced to 1/3 of DOL (approx. 2 times full-load current)",
+            torqueDesc: "Reduced to 1/3 of full-load torque"
+        },
+        "AutoTransformer": {
+            currentFactor: 3.5, // Approx 65% of DOL (6 * 0.65 = 3.9), assuming common tap
+            currentDesc: "Drops proportionally to voltage tap (e.g., ~3.5 times with 65% tap)",
+            torqueDesc: "Drops significantly (e.g., 25% of full-load torque at 50% voltage)"
+        },
+        "SoftStarter": {
+            currentFactor: 3.0, // 2 to 4 times rated current
+            currentDesc: "Highly adjustable, generally 2 to 4 times rated current",
+            torqueDesc: "Smoothly adjustable to match load, preventing mechanical shock"
+        },
+        "VFD": {
+            currentFactor: 1.2, // 1 to 1.5 times rated current
+            currentDesc: "Minimal in-rush, typically 1 to 1.5 times rated current",
+            torqueDesc: "High starting torque with low starting current"
+        },
+        "RotorResistance": {
+            currentFactor: 2.5, // Significantly reduced, similar to soft starter for calculation
+            currentDesc: "Significantly reduced (approx. 2.5 times rated current)",
+            torqueDesc: "High; allows starting under heavy loads"
+        }
+    };
+
+    function updateStarterDetails() {
+        const starterType = document.getElementById('motor-starter-type').value;
+        const details = industrialStarterData[starterType];
+
+        if (document.getElementById('starter-current-display')) {
+            document.getElementById('starter-current-display').textContent = details ? details.currentDesc : 'N/A';
+        }
+        if (document.getElementById('starter-torque-display')) {
+            document.getElementById('starter-torque-display').textContent = details ? details.torqueDesc : 'N/A';
+        }
+    }
+
+    function update1PhaseStarterDetails() {
+        const starterType = document.getElementById('motor-1phase-starter-type').value;
+        const details = singlePhaseStarterData[starterType];
+
+        if (document.getElementById('starter-1phase-current-display')) {
+            document.getElementById('starter-1phase-current-display').textContent = details ? details.currentDesc : 'N/A';
+        }
+        if (document.getElementById('starter-1phase-torque-display')) {
+            document.getElementById('starter-1phase-torque-display').textContent = details ? details.torqueDesc : 'N/A';
+        }
+    }
+
+    function calculateIndustrial() {
+        const getValue = (id) => parseFloat(document.getElementById(id).value) || 0;
+        const HP_TO_KW = 0.746;
+
+        // 3-Phase Induction motor is already in kW
+        let motorLoad = getValue('ind-motor-qty') * getValue('ind-motor-kw');
+        // 1-Phase Induction motor is already in kW
+        let motor1PhaseLoad = getValue('ind-1phase-motor-qty') * getValue('ind-1phase-motor-kw');
+        // Synchronous motor is in HP, convert to kW
+        let syncLoad = (getValue('sync-motor-qty') * getValue('sync-motor-hp')) * HP_TO_KW;
+        let heaterLoad = getValue('heater-qty') * getValue('heater-kw');
+        let acLoad = getValue('ind-ac-qty') * getValue('ind-ac-kw');
+        let customLoad = getValue('custom-qty') * getValue('custom-kw');
+
+        let totalKW = motorLoad + motor1PhaseLoad + syncLoad + heaterLoad + acLoad + customLoad;
+
+        // Get current factor based on selected starter
+        const starterType = document.getElementById('motor-starter-type').value;
+        const currentFactor = industrialStarterData[starterType] ? industrialStarterData[starterType].currentFactor : 6.0;
+
+        const starter1PhaseType = document.getElementById('motor-1phase-starter-type').value;
+        const current1PhaseFactor = singlePhaseStarterData[starter1PhaseType] ? singlePhaseStarterData[starter1PhaseType].currentFactor : 5.0;
+
+        // Inverter sizing (Handling Industrial Startup Surges)
+        let startupRequirement = (motorLoad * currentFactor) + (motor1PhaseLoad * current1PhaseFactor) + (syncLoad * 2.0) + (heaterLoad * 1.1) + (acLoad * 2.5);
+        let recInverter = Math.max(totalKW * 1.25, startupRequirement);
+
+        document.getElementById('ind-total-kw').value = totalKW.toFixed(2);
+        document.getElementById('ind-inverter').value = Math.ceil(recInverter / 0.8); // kW to kVA (assuming 0.8 PF)
+        document.getElementById('ind-lithium').value = (totalKW * getValue('ind-hours') / 0.9).toFixed(1);
+        document.getElementById('ind-solar').value = ((totalKW * getValue('ind-hours')) / (getValue('ind-sun') * 0.85)).toFixed(1);
+    }
+
+    // Initialize details on load
+    window.onload = function() {
+        updateStarterDetails();
+        update1PhaseStarterDetails();
+    };
+</script>              

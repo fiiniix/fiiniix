@@ -17,6 +17,9 @@ urlpatterns = [
 	path('item/<slug:slug>/', views.service_detail, name='service_detail'),
     path('search/<slug:sercategory_slug>/', views.serviceCategory_list, name='serviceCategory_list'),
 	path('load-inverter-calculator/', views.load_inverter_calu_services, name='load_inverter_cal'),
+    path('request-industrial-cooling-quote/', views.request_industrial_cooling_quote, name='request_industrial_cooling_quote'),
+    path('request-domestic-load-quote/', views.request_domestic_load_quote, name='request_domestic_load_quote'),
+    path('request-industrial-load-quote/', views.request_industrial_load_quote, name='request_industrial_load_quote'),
  	#path('category/product/<slug:slug>/', views.category_list, name='category_list'),
  	#path('all-product/product/<slug:slug>/', views.product_detail, name='product_detail'),
 ]

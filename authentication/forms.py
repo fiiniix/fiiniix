@@ -18,9 +18,16 @@ class UserForm(forms.ModelForm):
     last_name = forms.CharField(required=True, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'last name', 'type':'text'}))
     email = forms.EmailField(required=True, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'email'}))
     password = forms.CharField(required=True, widget=forms.PasswordInput(attrs ={'class':'form-control' ,'placeholder':'password', 'type':'password'}))
+    phone_number = PhoneNumberField(required=False, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'phone number', 'type':'tel'}))
+    country = CountryField(blank_label="(select country)")
+    town_city = forms.CharField(required=False, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'town / city', 'type':'text'}))
+    address_line_1 = forms.CharField(required=False, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'address (street, house no.)', 'type':'text'}))
+    state = forms.CharField(required=False, widget=forms.TextInput(attrs ={'class':'form-control' ,'placeholder':'state / province / region', 'type':'text'}))
+
     class Meta():
         model = User
-        fields = ('username','password','email','first_name','last_name')
+        fields = ('username','password','email','first_name','last_name','phone_number','country','town_city','address_line_1','state')
+        widgets = {"country": CountrySelectWidget(attrs={'class': 'form-control'})}
 
 
 class UserFormUpdate(forms.ModelForm):

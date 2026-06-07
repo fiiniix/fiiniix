@@ -1,0 +1,364 @@
+{% extends "staffpages/base_admin.html" %}
+{% load static %}
+{% block title %}Contact Messages - Staff{% endblock %}
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+  .contact-table-wrapper {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .contact-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
+    color: #fff;
+    padding: 32px 32px 24px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-hero::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+  }
+
+  .contact-hero h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .contact-hero p {
+    color: #a7f3d0;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .filter-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    padding: 24px;
+    margin-bottom: 28px;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .filter-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .filter-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .filter-input {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    background-color: #f8fafc;
+    width: 100%;
+  }
+
+  .filter-input:focus {
+    border-color: #0d9488;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  }
+
+  .filter-btn-apply {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+    width: 100%;
+  }
+
+  .filter-btn-apply:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    color: #fff;
+  }
+
+  .filter-btn-apply:active {
+    transform: translateY(0);
+  }
+
+  .filter-btn-reset {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #64748b;
+    border-radius: 10px;
+    width: 100%;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .filter-btn-reset:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  .contact-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: all 0.25s ease;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(13, 148, 136, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .contact-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .contact-meta {
+    font-size: 0.85rem;
+    color: #64748b;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .received-badge {
+    background: rgba(13, 148, 136, 0.1);
+    color: #0f766e;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .contact-subject {
+    padding: 10px 24px 4px;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.95rem;
+  }
+
+  .contact-body {
+    padding: 4px 24px 20px;
+    color: #475569;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    color: #94a3b8;
+  }
+
+  .empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .results-count {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 767px) {
+    .contact-hero {
+      padding: 24px 20px 18px;
+    }
+
+    .contact-hero h1 {
+      font-size: 1.4rem;
+    }
+
+    .contact-card-header {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div class="main-wrapper">
+  {% include 'staffpages/navigations/adminNav.html' %}
+
+  <div class="page-wrapper">
+    <div class="content container-fluid contact-table-wrapper">
+
+      <!-- Breadcrumb -->
+      <div class="page-header mb-4">
+        <div class="row">
+          <div class="col-12">
+            <ol class="breadcrumb mb-0">
+              <li class="breadcrumb-item"><a href="{% url 'staffpage:staff_area' %}">Dashboard</a></li>
+              <li class="breadcrumb-item active">Contact Messages</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="contact-hero">
+        <h1><i class="fa fa-envelope-open-text me-2"></i> Contact Messages</h1>
+        <p>All messages received from the public contact form — only visible to staff.</p>
+      </div>
+
+      <!-- Filters Panel -->
+      <form method="get" class="filter-card">
+        <div class="row g-3 align-items-end">
+          <!-- Search Query -->
+          <div class="col-lg-4 col-md-6">
+            <span class="filter-label">Search Keywords</span>
+            <input type="text" name="q" value="{{ query }}" class="filter-input" placeholder="Search by name, email, description...">
+          </div>
+
+          <!-- Subject Categorization -->
+          <div class="col-lg-3 col-md-6">
+            <span class="filter-label">Subject Category</span>
+            <select name="subject" class="filter-input">
+              <option value="">All Subjects</option>
+              {% for subj in all_subjects %}
+                <option value="{{ subj }}" {% if selected_subject == subj %}selected{% endif %}>{{ subj|capfirst }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Date Filters -->
+          <div class="col-lg-3 col-md-6">
+            <span class="filter-label">Date Range</span>
+            <div class="d-flex gap-2">
+              <input type="date" name="start_date" value="{{ start_date }}" class="filter-input" placeholder="Start Date" title="Start Date">
+              <input type="date" name="end_date" value="{{ end_date }}" class="filter-input" placeholder="End Date" title="End Date">
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="col-lg-2 col-md-6">
+            <div class="d-flex gap-2">
+              <button type="submit" class="filter-btn-apply">
+                <i class="fa fa-filter"></i> Apply
+              </button>
+              <a href="{% url 'staffpage:contact_messages' %}" class="filter-btn-reset" title="Clear Filters">
+                <i class="fa fa-redo"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Count & Active Filters Summary -->
+      <div class="results-count mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          {% if query or start_date or end_date or selected_subject %}
+            Showing <strong>{{ contacts|length }}</strong> filtered contact message{{ contacts|pluralize }}
+          {% else %}
+            Total contact messages: <strong>{{ contacts|length }}</strong>
+          {% endif %}
+        </div>
+        {% if query or start_date or end_date or selected_subject %}
+          <div>
+            <a href="{% url 'staffpage:contact_messages' %}" class="text-decoration-none text-muted small fw-bold" style="color: #0f766e !important;">
+              <i class="fa fa-times-circle"></i> Clear All Filters
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Message Cards -->
+      {% for c in contacts %}
+      <div class="contact-card">
+        <div class="contact-card-header">
+          <div>
+            <div class="contact-name">
+              <i class="fa fa-user-circle me-1" style="color:#0d9488;"></i>
+              {{ c.first_name }} {{ c.last_name }}
+            </div>
+            <div class="contact-meta">
+              <span><i class="fa fa-envelope"></i> {{ c.email }}</span>
+              <span><i class="fa fa-phone"></i> {{ c.phone_number }}</span>
+              {% if c.address %}<span><i class="fa fa-map-marker"></i> {{ c.address }}</span>{% endif %}
+              {% if c.username_contact %}<span><i class="fa fa-at"></i> {{ c.username_contact }}</span>{% endif %}
+            </div>
+          </div>
+          <span class="received-badge">
+            <i class="fa fa-clock me-1"></i> {{ c.created_at|date:"M d, Y H:i" }}
+          </span>
+        </div>
+        <div class="contact-subject">📌 {{ c.subject }}</div>
+        {% if c.subject_description %}
+        <div class="contact-body">{{ c.subject_description }}</div>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="empty-state">
+        <i class="fa fa-inbox"></i>
+        <h5>No contact messages yet</h5>
+        <p>Messages submitted via the public contact form will appear here.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

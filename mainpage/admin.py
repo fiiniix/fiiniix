@@ -35,3 +35,19 @@ class UserProfileInfoAdmin(admin.ModelAdmin):
 @admin.register(Contact)
 class ContactAdmin(admin.ModelAdmin):
     list_display = ['email']
+
+@admin.register(IndustrialCoolingQuote)
+class IndustrialCoolingQuoteAdmin(admin.ModelAdmin):
+    list_display = ['fullname', 'email', 'mobile', 'total_power_watt', 'requested_at']
+    list_filter = ['requested_at']
+    search_fields = ['fullname', 'email', 'mobile', 'address']
+
+@admin.register(DomesticLoadQuote)
+class DomesticLoadQuoteAdmin(admin.ModelAdmin):
+    list_display = ['fullname', 'email', 'total_load', 'requested_at']
+    search_fields = ['fullname', 'email', 'selected_appliances']
+
+@admin.register(IndustrialLoadQuote)
+class IndustrialLoadQuoteAdmin(admin.ModelAdmin):
+    list_display = ['fullname', 'email', 'total_load_kw', 'requested_at']
+    search_fields = ['fullname', 'email', 'equipment_details']

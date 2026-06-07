@@ -1,61 +1,362 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Our Services - fiiniix Tech{% endblock %}
 
 {% block content %}
 <style>
-    /* Default Font Size */
-    .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    .services-page-wrapper {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1e293b;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        padding-bottom: 80px;
     }
 
-    /* Large Font Size */
-    @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-            font-size: 3.5rem;
-        }
-    }
-
-    /* Responsive Font Size for Mobile and Small Devices */
-    @media (max-width: 767px) {
-        h2, h1, p, .lead, .btn {
-            font-size: 0.9rem;
-        }
-
-        .featurette-heading {
-            font-size: 1.2rem;
-        }
-
-        .btn-lg {
-            font-size: 0.85rem;
-            padding: 0.5rem 1rem;
-        }
+    .header-spacer {
+        height: 120px;
     }
 
     /* Scroll to Top Button */
     #my12Btn {
         display: none;
         position: fixed;
-        bottom: 20px;
+        bottom: 30px;
         right: 30px;
-        z-index: 99;
-        font-size: 18px;
+        z-index: 999;
+        width: 50px;
+        height: 50px;
         border: none;
         outline: none;
-        background-color: red;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
         color: white;
         cursor: pointer;
-        padding: 15px;
-        border-radius: 4px;
+        border-radius: 50%;
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.3);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        align-items: center;
+        justify-content: center;
     }
 
     #my12Btn:hover {
-        background-color: #555;
+        transform: translateY(-3px);
+        box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(37, 99, 235, 0.4);
+        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    /* Hero Section Banner */
+    .services-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 80px 24px;
+        border-radius: 30px;
+        margin-bottom: 50px;
+        position: relative;
+        overflow: hidden;
+        color: #ffffff;
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+
+    .services-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.2), transparent 60%);
+        pointer-events: none;
+    }
+
+    .services-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 10%;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.15), transparent 70%);
+        pointer-events: none;
+    }
+
+    .services-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .services-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(to right, #60a5fa, #38bdf8, #4ade80);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+        letter-spacing: -0.03em;
+    }
+
+    .services-hero p {
+        font-size: 1.25rem;
+        color: #cbd5e1;
+        line-height: 1.7;
+        margin-bottom: 0;
+        font-weight: 300;
+    }
+
+    /* Featured Service Card */
+    .featured-calculator-card {
+        background: #ffffff;
+        border-radius: 28px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+        padding: 48px;
+        margin-bottom: 60px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .featured-calculator-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background: linear-gradient(to bottom, #3b82f6, #06b6d4);
+    }
+
+    .featured-calculator-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 50px -15px rgba(59, 130, 246, 0.12);
+        border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .badge-featured {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+        color: #2563eb;
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+    }
+
+    .calculator-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+    }
+
+    .calculator-desc {
+        color: #475569;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: #ffffff !important;
+        font-weight: 600;
+        padding: 14px 32px;
+        border-radius: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px rgba(37, 99, 235, 0.35);
+        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    .btn-premium i {
+        transition: transform 0.2s ease;
+    }
+
+    .btn-premium:hover i {
+        transform: translateX(4px);
+    }
+
+    /* Section Title */
+    .services-section-title {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 40px;
+        position: relative;
+        padding-left: 20px;
+        letter-spacing: -0.02em;
+    }
+
+    .services-section-title::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 32px;
+        background: #2563eb;
+        border-radius: 3px;
+    }
+
+    /* Grid of Cards */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    /* Glassmorphism Card Style */
+    .service-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 26px;
+        padding: 36px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.01), 0 2px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 25px 40px -10px rgba(37, 99, 235, 0.08), 0 8px 12px -6px rgba(37, 99, 235, 0.04);
+        border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .service-icon-container {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        border: 1px solid rgba(37, 99, 235, 0.15);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-card:hover .service-icon-container {
+        background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+        border-color: transparent;
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+    }
+
+    .service-icon-container img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon-container img {
+        filter: brightness(0) invert(1);
+    }
+
+    .service-card-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 14px;
+        letter-spacing: -0.01em;
+    }
+
+    .service-card-desc {
+        color: #576880;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-bottom: 28px;
+        flex-grow: 1;
+    }
+
+    .service-card-footer {
+        margin-top: auto;
+    }
+
+    .btn-card-action {
+        color: #2563eb;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-card-action:hover {
+        color: #1d4ed8;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    /* Fixed navigation adjustment styling */
+    header .fixed-top {
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 991px) {
+        .services-hero h1 {
+            font-size: 2.8rem;
+        }
+        .featured-calculator-card {
+            padding: 36px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-spacer {
+            height: 100px;
+        }
+        .services-hero {
+            padding: 50px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .services-hero h1 {
+            font-size: 2.25rem;
+        }
+        .services-hero p {
+            font-size: 1.1rem;
+        }
+        .featured-calculator-card {
+            padding: 28px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        .calculator-title {
+            font-size: 1.6rem;
+        }
+        .service-card {
+            padding: 28px;
+            border-radius: 20px;
+        }
+        .services-section-title {
+            font-size: 1.8rem;
+            margin-bottom: 28px;
+        }
     }
 </style>
 
@@ -74,53 +375,68 @@
         </div>
     </header>
 </div>
-<hr />
-<br />
-<br />
+
 <!-- Scroll to Top Button -->
-<button onclick="topFunction()" id="my12Btn" title="Go to top">Top</button>
+<button onclick="topFunction()" id="my12Btn" title="Go to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
 
 <!-- Main Body -->
-<main>
-    <div class="container-fluid">
-        <!-- All Services Title -->
-        <div class="row featurette text-center">
-            <div class="titlepage">
-                <h2>All Services</h2>
+<main class="services-page-wrapper">
+    <div class="header-spacer"></div>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="services-hero">
+            <div class="services-hero-content">
+                <h1>All Services</h1>
+                <p>Explore our premium technological solutions, advanced smart home automations, and high-efficiency renewable solar energy systems designed for your absolute comfort.</p>
             </div>
         </div>
 
-        <!-- Featurette: Inverter and Solar System Calculator -->
-        <hr class="my-4">
-        <div class="row featurette align-items-center">
-            <div class="col-md-7 order-md-2">
-                <h2 class="featurette-heading">Inverter and Solar System Calculator</h2>
-                <p class="lead">Efficient and reliable solar solutions.</p>
-                <p><a class="navbar-brand" href="{% url 'mainpage:load_inverter_cal' %}">Learn More</a></p>
-            </div>
-            <div class="col-md-5 order-md-1 text-center">
-                <img class="bd-placeholder-img featurette-image img-fluid mx-auto contain"
-                     alt="Responsive image" style="width: 200px; height: 200px;"
-                     src="{% static 'Images/home_image/4.png' %}" />
+        <!-- Featured Inverter & Solar Calculator Card -->
+        <div class="featured-calculator-card">
+            <div class="row align-items-center">
+                <div class="col-lg-8 order-lg-2">
+                    <span class="badge-featured">Featured Solution</span>
+                    <h2 class="calculator-title">Inverter and Solar System Calculator</h2>
+                    <p class="calculator-desc">Calculate your appliance power loads, estimate necessary battery bank capacities, and find the perfect inverter size customized for your daily power needs. Take control of your energy transition today.</p>
+                    <a class="btn-premium" href="{% url 'mainpage:load_inverter_cal' %}">
+                        Try Load Calculator <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="col-lg-4 order-lg-1 text-center mt-4 mt-lg-0">
+                    <div style="background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%); padding: 20px; border-radius: 50%; display: inline-block;">
+                        <img class="img-fluid mx-auto" alt="Solar Calculator Icon" style="width: 180px; height: 180px; object-fit: contain;" src="{% static 'Images/home_image/4.png' %}" />
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Dynamic Services -->
-        {% for s in servs %}
-        <hr class="my-4">
-        <div class="row featurette align-items-center">
-            <div class="col-md-7 order-md-2">
-                <h2 class="featurette-heading">{{ s.title }}</h2>
-                <p class="lead">{{ s.description1 }}</p>
-                <p><a class="btn btn-lg btn-primary" href="{{ s.get_absolute_url }}">Learn More</a></p>
-            </div>
-            <div class="col-md-5 order-md-1 text-center">
-                <img class="bd-placeholder-img featurette-image img-fluid mx-auto contain"
-                     alt="Responsive image" style="width: 200px; height: 200px;"
-                     src="{{ s.icon.url }}" />
-            </div>
+        <!-- Dynamic Services Grid Section -->
+        <div class="mb-4">
+            <h2 class="services-section-title">Our Professional Offerings</h2>
         </div>
-        {% endfor %}
+
+        <div class="services-grid">
+            {% for s in servs %}
+            <div class="service-card">
+                <div class="service-icon-container">
+                    <img src="{{ s.icon.url }}" alt="{{ s.title }} icon" />
+                </div>
+                <h3 class="service-card-title">{{ s.title }}</h3>
+                <p class="service-card-desc">{{ s.description1|truncatewords:22 }}</p>
+                <div class="service-card-footer">
+                    <a class="btn-card-action" href="{{ s.get_absolute_url }}">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No dynamic services found. Check back later.</p>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 </main>
 
@@ -135,16 +451,18 @@
     function scrollFunction() {
         let myBtn = document.getElementById("my12Btn");
         if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            myBtn.style.display = "block";
+            myBtn.style.display = "flex";
         } else {
             myBtn.style.display = "none";
         }
     }
 
-    // Scroll to the top of the page when the button is clicked
+    // Scroll to the top of the page smoothly when the button is clicked
     function topFunction() {
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     }
 </script>
 {% endblock %}

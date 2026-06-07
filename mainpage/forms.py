@@ -46,3 +46,19 @@ class CustomerForm(forms.ModelForm):
 		(3, "Appreciate")
 	)
 '''
+
+class IndustrialCoolingQuoteForm(forms.ModelForm):
+    class Meta:
+        model = IndustrialCoolingQuote
+        fields = '__all__'
+
+
+class DomesticLoadQuoteForm(forms.ModelForm):
+    class Meta:
+        model = DomesticLoadQuote
+        fields = '__all__'
+
+class IndustrialLoadQuoteForm(forms.ModelForm):
+    class Meta:
+        model = IndustrialLoadQuote
+        fields = '__all__'

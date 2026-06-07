@@ -1,0 +1,308 @@
+{% load static %}
+<form method="POST" id="industrial_load_form" action="{% url 'mainpage:request_industrial_load_quote' %}" autocomplete="off" novalidate>
+    {% csrf_token %}
+<div class="row">
+    <div class="item-left col-xs-12 col-sm-12 col-md-8 col-lg-8">
+        <div class="lc-wrapper">
+            <div class="lc-container">
+                <div class="gadget-header">
+                    <span class="heading">Industrial Equipment</span>
+                    <span class="heading2">Qty</span>
+                    <span class="heading2">Rating</span>
+                </div>
+                <div class="gadgets">
+                    <!-- Three Phase Induction Motor -->
+                    <div class="gadget-row active" style="flex-direction: column; align-items: stretch;">
+                        <div class="d-flex align-items-center w-100">
+                            <i>✓</i><span class="flex-grow-1">3-Phase Induction Motor (kW)</span>
+                            <input type="number" min="0" class="qty" id="ind-motor-qty" value="0" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                            <input type="number" min="0" class="load-input" id="ind-motor-kw" placeholder="kW" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                        </div>
+                        <div class="ms-4 mt-2 pt-2 border-top border-white-50">
+                            <label class="small fw-bold d-block mb-1">Starter Type Selection:</label>
+                            <select class="form-control form-control-sm mb-1" id="motor-starter-type" onchange="updateStarterDetails(); calculateIndustrial();" onclick="event.stopPropagation();">
+                                <option value="DOL">Direct Online (DOL)</option>
+                                <option value="StarDelta">Star-Delta Starter</option>
+                                <option value="AutoTransformer">Auto-Transformer Starter</option>
+                                <option value="SoftStarter">Soft Starter</option>
+                                <option value="VFD" selected>Variable Frequency Drive (VFD)</option>
+                                <option value="RotorResistance">Rotor Resistance Starter</option>
+                            </select>
+                            <div class="small" style="opacity: 0.85;">
+                                <span>Current: <strong id="starter-current-display">N/A</strong></span> | 
+                                <span>Torque: <strong id="starter-torque-display">N/A</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Phase Induction Motor -->
+                    <div class="gadget-row active" style="flex-direction: column; align-items: stretch;">
+                        <div class="d-flex align-items-center w-100">
+                            <i>✓</i><span class="flex-grow-1">1-Phase Induction Motor (kW)</span>
+                            <input type="number" min="0" class="qty" id="ind-1phase-motor-qty" value="0" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                            <input type="number" min="0" class="load-input" id="ind-1phase-motor-kw" placeholder="kW" onchange="calculateIndustrial()" onclick="event.stopPropagation();">
+                        </div>
+                        <div class="ms-4 mt-2 pt-2 border-top border-white-50">
+                            <label class="small fw-bold d-block mb-1">Starter Type Selection:</label>
+                            <select class="form-control form-control-sm mb-1" id="motor-1phase-starter-type" onchange="update1PhaseStarterDetails(); calculateIndustrial();" onclick="event.stopPropagation();">
+                                <option value="CapacitorStart" selected>Capacitor-Start</option>
+                                <option value="CapacitorRun">Capacitor-Start, Capacitor-Run</option>
+                                <option value="SplitPhase">Split-Phase (Resistance Start)</option>
+                                <option value="PSC">Permanent Split Capacitor (PSC)</option>
+                                <option value="ShadedPole">Shaded-Pole</option>
+                            </select>
+                            <div class="small" style="opacity: 0.85;">
+                                <span>Current: <strong id="starter-1phase-current-display">N/A</strong></span> | 
+                                <span>Torque: <strong id="starter-1phase-torque-display">N/A</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Synchronous Motor -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Synchronous Motor (HP)</span>
+                        <input type="number" min="0" class="qty" id="sync-motor-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="sync-motor-hp" placeholder="HP" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Industrial Heater -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Industrial Heater (kW)</span>
+                        <input type="number" min="0" class="qty" id="heater-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="heater-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Industrial Air Conditioning -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Industrial AC / Chiller (kW)</span>
+                        <input type="number" min="0" class="qty" id="ind-ac-qty" value="0" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="ind-ac-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+                    <!-- Other Industrial Machinery -->
+                    <div class="gadget-row active">
+                        <i>✓</i><span>Custom Machinery (kW)</span>
+                        <input type="number" min="0" class="qty" id="custom-qty" value="1" onchange="calculateIndustrial()">
+                        <input type="number" min="0" class="load-input" id="custom-kw" placeholder="kW" onchange="calculateIndustrial()">
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="disclaimer mb-0" style="font-size: 0.75rem; color: #475569;">
+                            * Starter characteristics are general estimates for inverter surge sizing.
+                        </p>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" style="font-weight: 600;">Daily Running Hours:</label>
+                            <input class="form-control" type="number" id="ind-hours" value="8" onchange="calculateIndustrial()">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" style="font-weight: 600;">Peak Sunlight Hours:</label>
+                            <input class="form-control" type="number" id="ind-sun" value="5" onchange="calculateIndustrial()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="item-right col-xs-12 col-sm-12 col-md-4 col-lg-4">
+        <div class="results">
+            <h3>Total Industrial Load<br>▾</h3>
+            <input type="text" id="ind-total-kw" name="total_load_kw" value="0" readonly>
+            <h4>Kilowatts (kW)</h4>
+            <hr>
+
+            <h3>Rec. Industrial Inverter<br>▾</h3>
+            <input type="text" id="ind-inverter" name="inverter_kva" value="0" readonly>
+            <h4>kVA (High Surge)</h4>
+            <hr>
+
+            <h3>System Configuration<br>▾</h3>
+            <input type="text" id="ind-inv-type" name="inverter_phase" value="N/A" readonly style="font-size: 1.2rem; color: #0f172a;">
+            <h4>Inverter Phase Type</h4>
+            <hr>
+
+            <h3>Lithium Battery System<br>▾</h3>
+            <input type="text" id="ind-lithium" name="battery_kwh" value="0" readonly>
+            <h4>kWh (@ 90% DOD)</h4>
+            <hr>
+
+            <h3>Solar Array Capacity<br>▾</h3>
+            <input type="text" id="ind-solar" name="solar_kwp" value="0" readonly>
+            <h4>kWp</h4>
+            
+            <p class="disclaimer mt-3">
+                *Calculations include a 3.5x startup safety factor for induction motors.
+            </p>
+
+            <hr>
+            <div class="client_form">
+                <h3>Request Industrial Quote</h3>
+                <input required type="text" name="fullname" placeholder="Enter Full Name">
+                <input required type="email" name="email" placeholder="Enter Email Address">
+                <input required type="tel" name="mobile" placeholder="Enter Mobile Number">
+                <textarea name="address" required placeholder="Enter Company Address"></textarea>
+                <button type="submit" class="btn-quote">Submit Quote Request</button>
+            </div>
+            
+            <input type="hidden" id="equipment_details_hidden" name="equipment_details">
+        </div>
+    </div>
+</div>
+</form>
+
+<script>
+    const singlePhaseStarterData = {
+        "CapacitorStart": {
+            currentFactor: 5.0,
+            currentDesc: "4.0 – 5.0x rated power",
+            torqueDesc: "300% – 450% (Highest)"
+        },
+        "CapacitorRun": {
+            currentFactor: 4.0,
+            currentDesc: "3.0 – 4.0x rated power",
+            torqueDesc: "200% – 250% (Very High)"
+        },
+        "SplitPhase": {
+            currentFactor: 8.0,
+            currentDesc: "6.0 – 8.0x rated power",
+            torqueDesc: "150% – 200% (Moderate)"
+        },
+        "PSC": {
+            currentFactor: 3.0,
+            currentDesc: "2.0 – 3.0x rated power",
+            torqueDesc: "30% – 100% (Low)"
+        },
+        "ShadedPole": {
+            currentFactor: 2.0,
+            currentDesc: "1.5 – 2.0x rated power",
+            torqueDesc: "30% – 50% (Lowest)"
+        }
+    };
+
+    const industrialStarterData = {
+        "DOL": {
+            currentFactor: 6.0, // 5 to 7 times full-load current for inverter sizing
+            currentDesc: "5 to 7 times rated full-load current",
+            torqueDesc: "High, typically 1.5 to 2.5 times full-load torque"
+        },
+        "StarDelta": {
+            currentFactor: 2.0, // Reduced to 1/3 of DOL (approx 6 * 1/3 = 2)
+            currentDesc: "Reduced to 1/3 of DOL (approx. 2 times full-load current)",
+            torqueDesc: "Reduced to 1/3 of full-load torque"
+        },
+        "AutoTransformer": {
+            currentFactor: 3.5, // Approx 65% of DOL (6 * 0.65 = 3.9), assuming common tap
+            currentDesc: "Drops proportionally to voltage tap (e.g., ~3.5 times with 65% tap)",
+            torqueDesc: "Drops significantly (e.g., 25% of full-load torque at 50% voltage)"
+        },
+        "SoftStarter": {
+            currentFactor: 3.0, // 2 to 4 times rated current
+            currentDesc: "Highly adjustable, generally 2 to 4 times rated current",
+            torqueDesc: "Smoothly adjustable to match load, preventing mechanical shock"
+        },
+        "VFD": {
+            currentFactor: 1.2, // 1 to 1.5 times rated current
+            currentDesc: "Minimal in-rush, typically 1 to 1.5 times rated current",
+            torqueDesc: "High starting torque with low starting current"
+        },
+        "RotorResistance": {
+            currentFactor: 2.5, // Significantly reduced, similar to soft starter for calculation
+            currentDesc: "Significantly reduced (approx. 2.5 times rated current)",
+            torqueDesc: "High; allows starting under heavy loads"
+        }
+    };
+
+    function updateStarterDetails() {
+        const starterType = document.getElementById('motor-starter-type').value;
+        const details = industrialStarterData[starterType];
+
+        if (document.getElementById('starter-current-display')) {
+            document.getElementById('starter-current-display').textContent = details ? details.currentDesc : 'N/A';
+        }
+        if (document.getElementById('starter-torque-display')) {
+            document.getElementById('starter-torque-display').textContent = details ? details.torqueDesc : 'N/A';
+        }
+    }
+
+    function update1PhaseStarterDetails() {
+        const starterType = document.getElementById('motor-1phase-starter-type').value;
+        const details = singlePhaseStarterData[starterType];
+
+        if (document.getElementById('starter-1phase-current-display')) {
+            document.getElementById('starter-1phase-current-display').textContent = details ? details.currentDesc : 'N/A';
+        }
+        if (document.getElementById('starter-1phase-torque-display')) {
+            document.getElementById('starter-1phase-torque-display').textContent = details ? details.torqueDesc : 'N/A';
+        }
+    }
+
+    function calculateIndustrial() {
+        const getValue = (id) => parseFloat(document.getElementById(id).value) || 0;
+        const HP_TO_KW = 0.746;
+
+        // 3-Phase Induction motor is already in kW
+        let motorLoad = getValue('ind-motor-qty') * getValue('ind-motor-kw');
+        // 1-Phase Induction motor is already in kW
+        let motor1PhaseLoad = getValue('ind-1phase-motor-qty') * getValue('ind-1phase-motor-kw');
+        // Synchronous motor is in HP, convert to kW
+        let syncLoad = (getValue('sync-motor-qty') * getValue('sync-motor-hp')) * HP_TO_KW;
+        let heaterLoad = getValue('heater-qty') * getValue('heater-kw');
+        let acLoad = getValue('ind-ac-qty') * getValue('ind-ac-kw');
+        let customLoad = getValue('custom-qty') * getValue('custom-kw');
+
+        let totalKW = motorLoad + motor1PhaseLoad + syncLoad + heaterLoad + acLoad + customLoad;
+
+        // Get current factor based on selected starter
+        const starterType = document.getElementById('motor-starter-type').value;
+        const currentFactor = industrialStarterData[starterType] ? industrialStarterData[starterType].currentFactor : 6.0;
+
+        const starter1PhaseType = document.getElementById('motor-1phase-starter-type').value;
+        const current1PhaseFactor = singlePhaseStarterData[starter1PhaseType] ? singlePhaseStarterData[starter1PhaseType].currentFactor : 5.0;
+
+        // Inverter sizing (Handling Industrial Startup Surges)
+        let startupRequirement = (motorLoad * currentFactor) + (motor1PhaseLoad * current1PhaseFactor) + (syncLoad * 2.0) + (heaterLoad * 1.1) + (acLoad * 2.5);
+        let recInverter = Math.max(totalKW * 1.25, startupRequirement);
+
+        // Determine Inverter Type (Phase Logic)
+        let inverterType = "N/A";
+        if (totalKW > 0) {
+            if (motorLoad > 0) {
+                // If 3-phase motor is present, we must recommend a 3-Phase system
+                inverterType = "3-Phase Inverter";
+            } else {
+                inverterType = "Single-Phase Inverter";
+            }
+        }
+
+        document.getElementById('ind-total-kw').value = totalKW.toFixed(2);
+        document.getElementById('ind-inverter').value = Math.ceil(recInverter / 0.8); // kW to kVA (assuming 0.8 PF)
+        document.getElementById('ind-inv-type').value = inverterType;
+        document.getElementById('ind-lithium').value = (totalKW * getValue('ind-hours') / 0.9).toFixed(1);
+        document.getElementById('ind-solar').value = ((totalKW * getValue('ind-hours')) / (getValue('ind-sun') * 0.85)).toFixed(1);
+    }
+
+    function collectIndustrialDetails() {
+        let details = [];
+        // Gather induction motors
+        if(parseFloat(document.getElementById('ind-motor-qty').value) > 0) 
+            details.push(`3-Phase Motor: ${document.getElementById('ind-motor-kw').value}kW x ${document.getElementById('ind-motor-qty').value} (Starter: ${document.getElementById('motor-starter-type').value})`);
+        if(parseFloat(document.getElementById('ind-1phase-motor-qty').value) > 0)
+            details.push(`1-Phase Motor: ${document.getElementById('ind-1phase-motor-kw').value}kW x ${document.getElementById('ind-1phase-motor-qty').value} (Starter: ${document.getElementById('motor-1phase-starter-type').value})`);
+        
+        // Gather other equipment
+        if(parseFloat(document.getElementById('sync-motor-qty').value) > 0) details.push(`Sync Motor: ${document.getElementById('sync-motor-hp').value}HP x ${document.getElementById('sync-motor-qty').value}`);
+        if(parseFloat(document.getElementById('heater-qty').value) > 0) details.push(`Heater: ${document.getElementById('heater-kw').value}kW x ${document.getElementById('heater-qty').value}`);
+        if(parseFloat(document.getElementById('ind-ac-qty').value) > 0) details.push(`Industrial AC: ${document.getElementById('ind-ac-kw').value}kW x ${document.getElementById('ind-ac-qty').value}`);
+
+        document.getElementById('equipment_details_hidden').value = details.join(' | ') || "No specific machinery listed";
+    }
+
+    // Initialize details on load
+    window.onload = function() {
+        updateStarterDetails();
+        update1PhaseStarterDetails();
+    };
+</script>

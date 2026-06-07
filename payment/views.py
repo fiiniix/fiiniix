@@ -9,6 +9,7 @@ import requests
 import uuid
 from basket.models import *
 from basket.views import item_to_pay, delete_after_paying
+from chat.notifications import notify_staff, notify_user
 
 @login_required
 def flw_payment_data(request):
@@ -44,7 +45,7 @@ def paystack_initialize_payment(request):
     response_data = response.json()
     if response_data['status']:
         # Create payment record with stored basket items
-        Payments.objects.create(
+        payment = Payments.objects.create(
             user=user,
             email=email,
             total_amount=total_amount,
@@ -54,6 +55,12 @@ def paystack_initialize_payment(request):
             reference=str(uuid.uuid4()),
             status='initialized',
             basket_item=basket_items_json
+        )
+        notify_staff(
+            "New payment initialized",
+            f"{email} started a Paystack payment.",
+            reverse('staffpage:payment_detail', args=[payment.id]),
+            "info",
         )
         return redirect(response_data['data']['authorization_url'])
     else:
@@ -74,11 +81,31 @@ def paystack_verify_payment(request):
         payment.status = 'success'
         delete_after_paying(user.id)
         payment.save()
+        notify_staff(
+            "Payment successful",
+            f"{payment.email} completed payment for {payment.total_amount}.",
+            reverse('staffpage:payment_detail', args=[payment.id]),
+            "success",
+        )
+        notify_user(
+            payment.user_id,
+            "Payment received",
+            "Your payment was successful. Our staff will process your order.",
+            "",
+            "success",
+        )
         # Clear the user's basket or perform other post-payment actions
         return render(request, 'payment/paystack_success.html')
     else:
         payment.status = 'failed'
         payment.save()
+        notify_user(
+            payment.user_id,
+            "Payment failed",
+            "Your payment could not be verified. Please try again.",
+            "",
+            "warning",
+        )
         return render(request, 'payment/paystack_failed.html')
 
 
@@ -89,6 +116,7 @@ class FlwInitiatePaymentView(View):
         email = user.email
         first_name = user.first_name
         total_amount = request.POST.get('total_amount')
+        payment_company_use = request.POST.get('payment_company', 'Flutterwave')
         reference = str(uuid.uuid4())
 
         # Get all basket items and convert to JSON string
@@ -103,6 +131,12 @@ class FlwInitiatePaymentView(View):
             reference=reference,
             basket_item=basket_items_json,  # Store items
             payment_company_use = payment_company_use
+        )
+        notify_staff(
+            "New payment initialized",
+            f"{email} started a Flutterwave payment.",
+            reverse('staffpage:payment_detail', args=[payment.id]),
+            "info",
         )
 
 
@@ -146,11 +180,31 @@ class PaymentCallbackView(View):
         if status == 'successful':
             payment.status = 'successful'
             payment.save()
+            notify_staff(
+                "Payment successful",
+                f"{payment.email} completed payment for {payment.total_amount}.",
+                reverse('staffpage:payment_detail', args=[payment.id]),
+                "success",
+            )
+            notify_user(
+                payment.user_id,
+                "Payment received",
+                "Your payment was successful. Our staff will process your order.",
+                "",
+                "success",
+            )
             # Process the order: e.g., clear the basket, send confirmation email
             return render(request, 'payment_success.html', {'payment': payment})
         else:
             payment.status = 'failed'
             payment.save()
+            notify_user(
+                payment.user_id,
+                "Payment failed",
+                "Your payment could not be verified. Please try again.",
+                "",
+                "warning",
+            )
             return render(request, 'payment_failed.html', {'payment': payment})
 
 

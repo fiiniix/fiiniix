@@ -1,57 +1,222 @@
-
 {% extends "base.html" %}
-{%  load static %}
-{% block title %}Home {% endblock %}
+{% load static %}
+{% block title %}Privacy Policy - fiiniix Tech{% endblock %}
 {% block content %}
- <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-    </style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
+  .policy-page-wrapper {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+  }
 
- <!-- Header -->
- <div class="container-fluid">
-   <header>
-      <div class="fixed-top row">
-        <!-- Logo -->
-        <div class="col-md-12">
-         {% include 'mainpage/navigations/nav2.html' %}                        	
-         </div>
-         <!-- Nav -->
-         <div class="col-md-12">
-         {% include 'mainpage/navigations/nav1.html' %}                        	
-         </div
- 	  </div>     
-    </header>        
-   </div>
-   <!--main body-->           
-<main>
-   <hr class="my-4">
-<br /><br /><br /><br />
-<div class="container-md">
-{% for sl in docu %}
-<div>
-   <p>{{ sl.Policy }}</p>
-   <br />
-</div> 
-{% endfor %}
+  .header-spacer {
+    height: 120px;
+  }
+
+  /* Hero Section */
+  .policy-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 50%, #0f766e 100%);
+    color: #ffffff;
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .policy-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .policy-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #2dd4bf;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .policy-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .policy-subtitle {
+    font-size: 1.2rem;
+    color: #a7f3d0;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  /* Main Card Layout */
+  .policy-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    padding: 48px;
+    margin-bottom: 40px;
+  }
+
+  .policy-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #334155;
+  }
+
+  .policy-content p {
+    margin-bottom: 1.5rem;
+  }
+
+  .policy-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Quick Summary Panel */
+  .summary-panel {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    border-left: 5px solid #0d9488;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+  }
+
+  .summary-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .summary-text {
+    font-size: 0.95rem;
+    color: #115e59;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 991px) {
+    .header-spacer {
+      height: 110px;
+    }
+    .policy-title {
+      font-size: 2.5rem;
+    }
+    .policy-card {
+      padding: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header-spacer {
+      height: 100px;
+    }
+    .policy-hero {
+      padding: 60px 0;
+    }
+    .policy-title {
+      font-size: 2rem;
+    }
+    .policy-subtitle {
+      font-size: 1.05rem;
+    }
+    .policy-card {
+      padding: 24px;
+    }
+  }
+</style>
+
+<!-- Header -->
+<div class="container-fluid">
+  <header>
+    <div class="row fixed-top">
+      <div class="col-12">
+        {% include 'partials/_messages.html' %}
+        {% include 'mainpage/navigations/nav2.html' %}
+      </div>
+      <div class="col-12">
+        {% include 'mainpage/navigations/nav1.html' %}
+      </div>
+    </div>
+  </header>
 </div>
-   <!-- Footer -->
 
-   {% include 'mainpage/navigations/footer.html' %}                         
+<!-- Scroll to Top Button -->
+<button onclick="topFunction()" id="my12Btn" title="Go to top" style="display: none;">
+  <i class="fas fa-chevron-up"></i>
+</button>
 
+<main class="policy-page-wrapper">
+  <div class="header-spacer"></div>
 
-</main>			
+  <!-- Hero Section -->
+  <section class="policy-hero">
+    <div class="container px-4">
+      <span class="policy-badge">Legal & safety</span>
+      <h1 class="policy-title">Privacy Policy</h1>
+      <p class="policy-subtitle">How we collect, protect, and handle your information with security and transparency.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container px-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        
+        <!-- Summary Panel -->
+        <div class="summary-panel">
+          <h5 class="summary-title">
+            <i class="fas fa-info-circle"></i> Quick Summary
+          </h5>
+          <p class="summary-text">
+            We value your trust. Your personal information is utilized strictly to provide and improve services. We do not sell your data, and we employ industry-standard encryption practices to secure your details.
+          </p>
+        </div>
+
+        <!-- Policy Card -->
+        <div class="policy-card">
+          <div class="policy-content">
+            {% for sl in docu %}
+              {{ sl.Policy|linebreaks }}
+            {% empty %}
+              <p class="text-muted text-center">Our privacy policies are currently being updated. Please check back soon.</p>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  {% include 'mainpage/navigations/footer.html' %}
+</main>
 
 {% endblock %}

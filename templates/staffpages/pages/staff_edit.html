@@ -1,0 +1,24 @@
+{% extends "staffpages/base_admin.html" %}
+{% block title %}Edit Staff{% endblock %}
+{% block content %}
+
+<div class="page-wrapper">
+
+  {% include 'staffpages/navigations/adminNav.html' %}
+
+  <div class="content container-fluid">
+    <div class="page-header">
+      <h3>Edit Staff</h3>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <form method="post">{% csrf_token %}
+          {{ form.as_p }}
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a href="{% url 'staffpage:manage_staff' %}" class="btn btn-link">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

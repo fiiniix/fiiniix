@@ -16,6 +16,8 @@ import datetime
 from django.urls import reverse
 from shop.models import Category, Product
 from django.contrib import messages
+from .forms import IndustrialCoolingQuoteForm
+from chat.notifications import notify_staff
 
 
 @login_required
@@ -75,8 +77,18 @@ def contact_us(request):
         # Save the instance
         contacts.save()
 
+        # Notify all staff via real-time WebSocket
+        try:
+            notify_staff(
+                title='New Contact Message',
+                message=f'{first_name} {last_name} ({email}): {subject}',
+                url='/staff-area/contacts/',
+                level='info',
+            )
+        except Exception:
+            pass
+
         # Optionally, return a success response
-        #return render(request, 'mainpage/form/contact_success.html', {'contact': contacts})
         messages.success(request, 'Thank you for contacting us,'+' '+ first_name+' '+'Request has been sent')
         return render(request, 'mainpage/form/contact_us.html')
 
@@ -100,7 +112,6 @@ def slideshows_about(request):
     return render(request, './mainpage/about.html', {'docus': docus})
 
 
-
 # services section
 def all_service(request):
     servs = Service.objects.all()
@@ -121,6 +132,106 @@ def load_inverter_calu_services(request):
 
     return render(request, './mainpage/services/load_inverter_calcu.html')
 #services section end
+
+
+def request_industrial_cooling_quote(request):
+    if request.method == 'POST':
+        form = IndustrialCoolingQuoteForm(request.POST)
+        if form.is_valid():
+            try:
+                quote_request = form.save()
+            except Exception as e:
+                print(f"Error saving IndustrialCoolingQuote: {e}")
+                messages.error(request, f'Cooling Quote Save Error: {e}')
+                return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+
+            # Notify staff about the new quote request
+            try:
+                notify_staff(
+                    title='New Industrial Cooling Quote Request',
+                    message=(
+                        f'{quote_request.fullname} ({quote_request.email}) '
+                        f'requested a quote for Industrial Cooling System. '
+                        f'Total Power: {quote_request.total_power_watt} Watts.'
+                    ),
+                    url=reverse('admin:mainpage_industrialcoolingquote_change', args=[quote_request.id]),
+                    level='info',
+                )
+            except Exception as e:
+                print(f"Error sending notification: {e}")
+
+            messages.success(request, 'Your Industrial Cooling System quote request has been sent successfully!')
+            # Redirect to the same calculator page or a thank you page
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+        else:
+            # If the form is not valid, re-render the calculator page with errors
+            error_msg = ' '.join([' '.join(x) for x in form.errors.values()])
+            messages.error(request, f'Cooling Quote Error: {error_msg}')
+            # You might want to pass the form back to the template to display errors
+            # For now, we'll just redirect back.
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+    else:
+        # Handle GET request if someone tries to access this URL directly
+        messages.error(request, 'Invalid request method.')
+        return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+
+
+def request_domestic_load_quote(request):
+    if request.method == 'POST':
+        form = DomesticLoadQuoteForm(request.POST)
+        if form.is_valid():
+            try:
+                quote = form.save()
+            except Exception as e:
+                print(f"Error saving DomesticLoadQuote: {e}")
+                messages.error(request, f'Domestic Quote Save Error: {e}')
+                return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+            try:
+                notify_staff(
+                    title='New Domestic Load Quote Request',
+                    message=f'{quote.fullname} requested a {quote.inverter_rating} VA system quote.',
+                    url=reverse('admin:mainpage_domesticloadquote_change', args=[quote.id]),
+                    level='info',
+                )
+            except Exception: pass
+            messages.success(request, 'Your Domestic Load quote request has been sent successfully!')
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+        else:
+            error_msg = ' '.join([' '.join(x) for x in form.errors.values()])
+            messages.error(request, f'Domestic Quote Error: {error_msg}')
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+    return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+
+
+def request_industrial_load_quote(request):
+    if request.method == 'POST':
+        form = IndustrialLoadQuoteForm(request.POST)
+        if form.is_valid():
+            try:
+                quote = form.save()
+            except Exception as e:
+                print(f"Error saving IndustrialLoadQuote: {e}")
+                messages.error(request, f'Industrial Quote Save Error: {e}')
+                return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+            try:
+                notify_staff(
+                    title='New Industrial Load Quote Request',
+                    message=f'{quote.fullname} requested a {quote.inverter_kva} kVA Industrial quote.',
+                    url=reverse('admin:mainpage_industrialloadquote_change', args=[quote.id]),
+                    level='info',
+                )
+            except Exception: pass
+            messages.success(request, 'Your Industrial Load quote request has been sent successfully!')
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+        else:
+            error_msg = ' '.join([' '.join(x) for x in form.errors.values()])
+            messages.error(request, f'Industrial Quote Error: {error_msg}')
+            return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+    return HttpResponseRedirect(reverse('mainpage:load_inverter_cal'))
+
+
+
+
 
 
 
@@ -147,4 +258,3 @@ class ServiceGenericAPIView(generics.GenericAPIView, mixins.CreateModelMixin, mi
             return self.retrieve(request)
         else:
             return self.list(request)
-

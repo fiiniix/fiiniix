@@ -1,0 +1,202 @@
+{% extends "../base_admin.html" %}
+{% load static %}
+{% block title %}Quote Requests{% endblock %}
+{% block content %}
+
+<div class="main-wrapper">
+    {% include 'staffpages/navigations/adminNav.html' %}
+    <div class="page-wrapper">
+        <div class="content container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Quote Requests</h4>
+                            <div class="float-end">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a href="?tab=domestic{% if start_date %}&start_date={{ start_date }}{% endif %}{% if end_date %}&end_date={{ end_date }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="btn btn-outline-primary {% if active_tab == 'domestic' %}active{% endif %}">Domestic Load</a>
+                                    <a href="?tab=cooling{% if start_date %}&start_date={{ start_date }}{% endif %}{% if end_date %}&end_date={{ end_date }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="btn btn-outline-primary {% if active_tab == 'cooling' %}active{% endif %}">Industrial Cooling</a>
+                                    <a href="?tab=industrial{% if start_date %}&start_date={{ start_date }}{% endif %}{% if end_date %}&end_date={{ end_date }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="btn btn-outline-primary {% if active_tab == 'industrial' %}active{% endif %}">Industrial Load</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Filter Bar -->
+                        <div class="card-body pt-0 pb-0 border-bottom">
+                            <form method="GET" class="row g-2 align-items-end py-3">
+                                <input type="hidden" name="tab" value="{{ active_tab }}">
+                                <div class="col-auto">
+                                    <label class="form-label small mb-1">From</label>
+                                    <input type="date" name="start_date" class="form-control form-control-sm" value="{{ start_date }}">
+                                </div>
+                                <div class="col-auto">
+                                    <label class="form-label small mb-1">To</label>
+                                    <input type="date" name="end_date" class="form-control form-control-sm" value="{{ end_date }}">
+                                </div>
+                                <div class="col-auto">
+                                    <label class="form-label small mb-1">Search</label>
+                                    <input type="text" name="q" class="form-control form-control-sm" placeholder="Name, Email or Phone" value="{{ search_query }}">
+                                </div>
+                                <div class="col-auto d-flex gap-1">
+                                    <button type="submit" class="btn btn-sm btn-primary mt-4">Filter</button>
+                                    <a href="?tab={{ active_tab }}" class="btn btn-sm btn-secondary mt-4">Reset</a>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-center mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Customer</th>
+                                            <th>Email</th>
+                                            <th>Mobile</th>
+                                            <th>Details</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if active_tab == 'domestic' %}
+                                            {% for q in quotes %}
+                                            <tr>
+                                                <td>{{ q.id }}</td>
+                                                <td>{{ q.fullname }}</td>
+                                                <td>{{ q.email }}</td>
+                                                <td>{{ q.mobile|default:"—" }}</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal{{ q.id }}">
+                                                        View
+                                                    </button>
+                                                </td>
+                                                <td>{{ q.requested_at|date:"M d, Y H:i" }}</td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr><td colspan="6" class="text-center text-muted py-4">No domestic load quote requests yet.</td></tr>
+                                            {% endfor %}
+                                        {% elif active_tab == 'cooling' %}
+                                            {% for q in quotes %}
+                                            <tr>
+                                                <td>{{ q.id }}</td>
+                                                <td>{{ q.fullname }}</td>
+                                                <td>{{ q.email }}</td>
+                                                <td>{{ q.mobile|default:"—" }}</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal{{ q.id }}">
+                                                        View
+                                                    </button>
+                                                </td>
+                                                <td>{{ q.requested_at|date:"M d, Y H:i" }}</td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr><td colspan="6" class="text-center text-muted py-4">No industrial cooling quote requests yet.</td></tr>
+                                            {% endfor %}
+                                        {% elif active_tab == 'industrial' %}
+                                            {% for q in quotes %}
+                                            <tr>
+                                                <td>{{ q.id }}</td>
+                                                <td>{{ q.fullname }}</td>
+                                                <td>{{ q.email }}</td>
+                                                <td>{{ q.mobile|default:"—" }}</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal{{ q.id }}">
+                                                        View
+                                                    </button>
+                                                </td>
+                                                <td>{{ q.requested_at|date:"M d, Y H:i" }}</td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr><td colspan="6" class="text-center text-muted py-4">No industrial load quote requests yet.</td></tr>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals for each quote -->
+{% for q in quotes %}
+<div class="modal fade" id="detailModal{{ q.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Quote #{{ q.id }} - {{ q.fullname }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Full Name:</strong> {{ q.fullname }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Email:</strong> {{ q.email }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Mobile:</strong> {{ q.mobile|default:"—" }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Date:</strong> {{ q.requested_at|date:"M d, Y H:i" }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <strong>Address:</strong> {{ q.address|default:"—" }}
+                </div>
+                <hr>
+
+                {% if active_tab == 'domestic' %}
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Total Load:</strong> {{ q.total_load|default:"0" }} W</div>
+                        <div class="col-md-4"><strong>Inverter Rating:</strong> {{ q.inverter_rating|default:"0" }} VA</div>
+                        <div class="col-md-4"><strong>Battery Capacity:</strong> {{ q.battery_capacity|default:"—" }} Ah</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Battery Volts:</strong> {{ q.battery_volts|default:"—" }}</div>
+                        <div class="col-md-4"><strong>Backup Time:</strong> {{ q.backup_time|default:"0" }} hrs</div>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Selected Appliances:</strong><br>
+                        <pre style="white-space: pre-wrap; background: #f8f9fa; padding: 10px; border-radius: 5px;">{{ q.selected_appliances|default:"None" }}</pre>
+                    </div>
+                {% elif active_tab == 'cooling' %}
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Room Area:</strong> {{ q.room_area|default:"—" }} sqm</div>
+                        <div class="col-md-4"><strong>AC Power:</strong> {{ q.ac_power_btu|default:"—" }} BTU</div>
+                        <div class="col-md-4"><strong>ACs Needed:</strong> {{ q.num_acs_needed|default:"—" }}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Total Power:</strong> {{ q.total_power_watt|default:"—" }} W</div>
+                        <div class="col-md-4"><strong>Solar Panels:</strong> {{ q.solar_panels_needed|default:"—" }}</div>
+                        <div class="col-md-4"><strong>Battery Storage:</strong> {{ q.battery_storage_wh|default:"—" }} Wh</div>
+                    </div>
+                {% elif active_tab == 'industrial' %}
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Total Load:</strong> {{ q.total_load_kw|default:"0" }} kW</div>
+                        <div class="col-md-4"><strong>Inverter:</strong> {{ q.inverter_kva|default:"0" }} kVA</div>
+                        <div class="col-md-4"><strong>Phase:</strong> {{ q.inverter_phase|default:"—" }}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-4"><strong>Battery:</strong> {{ q.battery_kwh|default:"0" }} kWh</div>
+                        <div class="col-md-4"><strong>Solar:</strong> {{ q.solar_kwp|default:"0" }} kWp</div>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Equipment Details:</strong><br>
+                        <pre style="white-space: pre-wrap; background: #f8f9fa; padding: 10px; border-radius: 5px;">{{ q.equipment_details|default:"None" }}</pre>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

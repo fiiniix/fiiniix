@@ -1,62 +1,315 @@
-
 {% extends "base.html" %}
-{%  load static %}
-{% block title %}Home {% endblock %}
+{% load static %}
+{% block title %}About Us - fiiniix Tech{% endblock %}
 {% block content %}
- <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-    </style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
+  .about-page-wrapper {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+  }
 
- <!-- Header -->
- <div class="container-fluid">
-   <header>
-      <div class="fixed-top row">
-        <!-- Logo -->
-        <div class="col-md-12">
-           {% include 'mainpage/navigations/nav2.html' %}                        	
+  .header-spacer {
+    height: 120px;
+  }
+
+  /* Hero Section */
+  .about-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+    color: #ffffff;
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .about-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .about-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .about-subtitle {
+    font-size: 1.2rem;
+    color: #93c5fd;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  /* Main Card Layout */
+  .about-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    padding: 48px;
+    margin-bottom: 40px;
+  }
+
+  .about-lead {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #334155;
+  }
+
+  .about-lead p {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-lead p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Stats Section */
+  .stat-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    border-color: rgba(37, 99, 235, 0.15);
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2563eb;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0;
+  }
+
+  /* Value Grid */
+  .value-grid-item {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    padding: 32px;
+    height: 100%;
+    transition: all 0.3s ease;
+  }
+
+  .value-grid-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+    border-color: rgba(37, 99, 235, 0.1);
+  }
+
+  .value-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .value-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .value-text {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 991px) {
+    .header-spacer {
+      height: 110px;
+    }
+    .about-title {
+      font-size: 2.5rem;
+    }
+    .about-card {
+      padding: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header-spacer {
+      height: 100px;
+    }
+    .about-hero {
+      padding: 60px 0;
+    }
+    .about-title {
+      font-size: 2rem;
+    }
+    .about-subtitle {
+      font-size: 1.05rem;
+    }
+    .about-card {
+      padding: 24px;
+    }
+  }
+</style>
+
+<!-- Header -->
+<div class="container-fluid">
+  <header>
+    <div class="row fixed-top">
+      <div class="col-12">
+        {% include 'partials/_messages.html' %}
+        {% include 'mainpage/navigations/nav2.html' %}
+      </div>
+      <div class="col-12">
+        {% include 'mainpage/navigations/nav1.html' %}
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- Scroll to Top Button -->
+<button onclick="topFunction()" id="my12Btn" title="Go to top" style="display: none;">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<main class="about-page-wrapper">
+  <div class="header-spacer"></div>
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="container px-4">
+      <span class="about-badge">Who We Are</span>
+      <h1 class="about-title">Fiiniix Company</h1>
+      <p class="about-subtitle">Innovating technical engineering solutions, premium solar power systems, and smart home automation.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container px-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        
+        <!-- About Narrative -->
+        <div class="about-card">
+          <div class="about-lead">
+            {% for sl in docus %}
+              {{ sl.about_us|linebreaks }}
+            {% empty %}
+              <p class="text-muted text-center">Our company profile details are currently being updated. Please check back soon.</p>
+            {% endfor %}
+          </div>
         </div>
-        <!-- Nav -->
-        <div class="col-md-12">
-           {% include 'mainpage/navigations/nav1.html' %}                        	
+
+        <!-- Key Stats Section -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="stat-card">
+              <div class="stat-number">500+</div>
+              <h5 class="stat-label">Projects Completed</h5>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card">
+              <div class="stat-number">99.9%</div>
+              <h5 class="stat-label">System Uptime</h5>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card">
+              <div class="stat-number">24/7</div>
+              <h5 class="stat-label">Premium Support</h5>
+            </div>
+          </div>
         </div>
- 	  </div>
-    </header>        
-   </div>   
-<hr class="my-4">
-  <br /><br />
-   <!--main body-->           
-<main>
-   <hr class="my-4">
-   <br /><br />
-   <div class="container-md">
-   {% for sl in docus %}
-   <div>
-      <p>{{ sl.about_us }}</p>
-      <br />
-   </div> 
-   {% endfor %}
-   </div>
-<br /><br />
-<div class="container marketing">
-</div>  
-   <!-- Footer -->
 
-   {% include 'mainpage/navigations/footer.html' %}                         
+        <!-- Company Values Section -->
+        <h3 class="text-center font-weight-bold mb-4" style="font-weight: 800; color: #0f172a;">Our Core Pillars</h3>
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="value-grid-item">
+              <div class="value-icon">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h4 class="value-title">Innovation</h4>
+              <p class="value-text">We pioneer cutting-edge solar power designs, smart energy monitoring, and advanced technical infrastructure.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="value-grid-item">
+              <div class="value-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h4 class="value-title">Quality & Safety</h4>
+              <p class="value-text">Uncompromising build quality, rigorous safety checks, and components sourced from leading global suppliers.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="value-grid-item">
+              <div class="value-icon">
+                <i class="fas fa-hands-helping"></i>
+              </div>
+              <h4 class="value-title">Customer First</h4>
+              <p class="value-text">Dedicated to providing responsive and long-term support for your residential, commercial, or industrial needs.</p>
+            </div>
+          </div>
+        </div>
 
+      </div>
+    </div>
+  </div>
 
-</main>			
+  <!-- Footer -->
+  {% include 'mainpage/navigations/footer.html' %}
+</main>
 
 {% endblock %}

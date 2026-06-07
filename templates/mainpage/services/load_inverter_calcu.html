@@ -7,131 +7,131 @@
 
 {% block content %}
 <style>
-    /* Base Styling */
-    body {
-        font-family: Arial, sans-serif;
-        margin: 20px;
-        text-align: center;
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    .services-page-wrapper {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        padding-bottom: 80px;
     }
 
-    input, select {
-        font-family: Poppins, Arial, sans-serif;
-        text-align: center;
-        padding: 0.5rem;
-        margin: 0.3rem 0;
-        border-radius: 5px;
-        border: 1px solid #e1e1e1;
-        outline: none;
+    .header-spacer { height: 120px; }
+
+    .calculator-wrapper {
+        background: #ffffff;
+        border-radius: 24px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+        margin-top: 20px;
     }
 
-    input.qty[type="number"]::-webkit-inner-spin-button {
-        opacity: 1;
-    }
+    .gadgets { display: flex; flex-direction: column; gap: 10px; }
 
-    /* Containers */
-    .lc-container, .results {
-        background: #fff;
-        color: #404040;
-        border: 1px solid #d8d8d8;
-        border-radius: 19px;
-        padding: 20px;
-        margin: 10px auto;
-        text-align: center;
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .lc-container {
-        grid-template-columns: 100%;
-        display: grid;
-        justify-content: center;
-        align-content: center;
-    }
-
-    .gadget, .results {
-        margin: 0 auto;
-        padding: 10px;
-        font-size: 15px;
-        background-color: #fff;
-        border-radius: 10px;
-        transition: 0.3s ease;
-    }
-
-    /* Gadgets */
-    .gadget:hover, .selected:hover {
-        color: #fff;
-        background-color: #505050;
-        cursor: pointer;
-    }
-
-    .gadget i, .selected i {
-        color: #fff;
-    }
-
-    /* Buttons and Headings */
-    button.nav-link, .heading, .heading2, .btn {
-        font-size: 14px;
-        margin: 5px;
+    .gadget-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
         padding: 10px 15px;
+        transition: all 0.2s ease;
+        text-align: left;
+    }
+
+    .gadget-row.active {
+        background-color: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+    }
+
+    .gadget-row span { flex-grow: 1; font-weight: 500; }
+
+    .gadget-row input {
+        width: 70px;
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        text-align: center;
+    }
+
+    .gadget-header {
+        display: flex;
+        padding: 0 15px 10px;
+        font-weight: 700;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .gadget-header .heading { flex-grow: 1; text-align: left; }
+    .gadget-header .heading2 { width: 70px; text-align: center; margin: 0 6px; }
+
+    .results {
+        background: #f1f5f9;
+        border-radius: 20px;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .results h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .results h4 { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+
+    .results input[type="text"] {
+        width: 100%;
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #2563eb;
+        background: transparent;
         border: none;
-        outline: none;
-        cursor: pointer;
-        transition: 0.3s ease;
+        text-align: center;
+        padding: 0;
     }
 
-    .heading {
-        font-size: 18px;
-        margin: 0.5rem;
+    .results select, .results textarea, .client_form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
     }
 
-    .heading2 {
-        font-size: 14px;
-        width: 80px;
+    .btn-quote {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: #fff !important;
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: 12px;
+        border: none;
+        width: 100%;
+        transition: transform 0.2s;
     }
 
-    /* Tabs */
+    .btn-quote:hover { transform: translateY(-2px); }
+
+    .nav-tabs { border-bottom: none; gap: 10px; justify-content: center; }
     .nav-tabs .nav-link {
-        margin: 0.5rem;
-        border-radius: 5px;
-        background-color: #ddd;
+        border-radius: 12px !important;
+        background: #e2e8f0;
+        color: #475569 !important;
+        border: none !important;
+        padding: 12px 20px;
     }
 
     .nav-tabs .nav-link.active {
-        background-color: #505050;
-        color: #fff;
+        background: #2563eb !important;
+        color: #fff !important;
     }
 
-    /* Responsive Design */
+    .disclaimer { font-size: 0.75rem; color: #ef4444; margin-top: 15px; }
+
     @media (max-width: 768px) {
-        .heading, .gadget, button.nav-link, .btn {
-            font-size: 13px;
-            padding: 8px;
-        }
-
-        .heading2 {
-            font-size: 12px;
-            width: 70px;
-        }
-
-        input, select {
-            font-size: 14px;
-            width: 100%;
-        }
-
-        .results, .lc-container {
-            padding: 15px;
-        }
+        .gadget-header { display: none; }
+        .gadget-row { flex-direction: column; align-items: stretch; }
+        .gadget-row input { width: 100%; }
     }
-
-    /* Tab Panels */
-    .tab-pane {
-        margin: 20px 0;
-    }
-
-    /* Focus Styles */
-    input:focus, select:focus {
-        border-color: #505050;
-    }
-
 </style>
 
 <!-- Header -->
@@ -149,11 +149,10 @@
         </div>
     </header>
 </div>
-
-<br /><br />
+<div class="header-spacer"></div>
 
 <!-- Main Content -->
-<main>
+<main class="services-page-wrapper">
     <div class="py-5 bg-light">
         <div class="container">
             <div class="row">
@@ -169,16 +168,30 @@
                                 Industrial Cooling System
                             </button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="industrialLoad-tab" data-bs-toggle="tab" data-bs-target="#industrialLoad" type="button" role="tab" aria-controls="industrialLoad" aria-selected="false">
+                                Industrial Load Calculator
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
                 <div class="col-md-12">
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                            {% include './domestic_load_cal.html' %}
+                            <div class="calculator-wrapper">
+                                {% include './domestic_load_cal.html' %}
+                            </div>
                         </div>
                         <div class="tab-pane fade" id="coolingSystem" role="tabpanel" aria-labelledby="coolingSystem-tab">
-                            {% include './electrical_load_cal.html' %}
+                            <div class="calculator-wrapper">
+                                {% include './electrical_load_cal.html' %}
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="industrialLoad" role="tabpanel" aria-labelledby="industrialLoad-tab">
+                            <div class="calculator-wrapper">
+                                {% include './industrial_load_cal.html' %}
+                            </div>
                         </div>
                     </div>
                 </div>

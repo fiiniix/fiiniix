@@ -18,6 +18,20 @@
 
           {% if user.is_authenticated %}
           <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="customerNotificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa fa-bell"></i>
+              <span id="customer-notification-count" class="badge bg-danger" style="display: none;">0</span>
+            </a>
+            <ul id="customer-notification-list" class="dropdown-menu" aria-labelledby="customerNotificationDropdown" style="min-width: 280px;">
+              <li id="customer-notification-empty"><span class="dropdown-item text-muted">No new notifications</span></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url 'chat:customer_chat' %}">
+              <i class="fa fa-comments"></i> Messages
+            </a>
+          </li>
+          <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
               aria-expanded="false">
               <img src="{%static 'Images/icon/person-fill.svg' %}" />{{ user.first_name }}

@@ -1,101 +1,329 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}
-    {% if sercategory %}{{ sercategory.name }}{% else %}Services{% endif %}
+    {% if sercategory %}{{ sercategory.name|title }} Services{% else %}Services{% endif %} - fiiniix Tech
 {% endblock %}
 
 {% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    .services-page-wrapper {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1e293b;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        padding-bottom: 80px;
+    }
+
+    .header-spacer {
+        height: 120px;
+    }
+
+    /* Back Link */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+        font-weight: 600;
+        text-decoration: none;
+        margin-bottom: 24px;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+    }
+
+    .back-btn:hover {
+        color: #2563eb;
+        transform: translateX(-4px);
+        text-decoration: none;
+    }
+
+    /* Scroll to Top Button */
+    #my12Btn {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 999;
+        width: 50px;
+        height: 50px;
+        border: none;
+        outline: none;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: white;
+        cursor: pointer;
+        border-radius: 50%;
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.3);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        align-items: center;
+        justify-content: center;
+    }
+
+    #my12Btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(37, 99, 235, 0.4);
+        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    /* Hero Section Banner */
+    .services-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 60px 24px;
+        border-radius: 28px;
+        margin-bottom: 50px;
+        position: relative;
+        overflow: hidden;
+        color: #ffffff;
+        box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+    }
+
+    .services-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.2), transparent 60%);
+        pointer-events: none;
+    }
+
+    .services-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .services-hero h1 {
+        font-size: 3.25rem;
+        font-weight: 800;
+        background: linear-gradient(to right, #60a5fa, #38bdf8, #4ade80);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 12px;
+        letter-spacing: -0.025em;
+    }
+
+    .services-hero p {
+        font-size: 1.15rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+        margin-bottom: 0;
+        font-weight: 300;
+    }
+
+    /* Grid of Cards */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    /* Glassmorphism Card Style */
+    .service-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 26px;
+        padding: 36px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.01), 0 2px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 25px 40px -10px rgba(37, 99, 235, 0.08), 0 8px 12px -6px rgba(37, 99, 235, 0.04);
+        border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .service-icon-container {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        border: 1px solid rgba(37, 99, 235, 0.15);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-card:hover .service-icon-container {
+        background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+        border-color: transparent;
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+    }
+
+    .service-icon-container img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon-container img {
+        filter: brightness(0) invert(1);
+    }
+
+    .service-card-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 14px;
+        letter-spacing: -0.01em;
+    }
+
+    .service-card-desc {
+        color: #576880;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-bottom: 28px;
+        flex-grow: 1;
+    }
+
+    .service-card-footer {
+        margin-top: auto;
+    }
+
+    .btn-card-action {
+        color: #2563eb;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-card-action:hover {
+        color: #1d4ed8;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    @media (max-width: 991px) {
+        .services-hero h1 {
+            font-size: 2.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-spacer {
+            height: 100px;
+        }
+        .services-hero {
+            padding: 40px 16px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .services-hero h1 {
+            font-size: 2.2rem;
+        }
+        .service-card {
+            padding: 28px;
+            border-radius: 20px;
+        }
+    }
+</style>
+
+<!-- Header -->
 <div class="container-fluid">
     <header>
         <div class="fixed-top row">
             <!-- Logo -->
-            <div class="col-md-12">
+            <div class="col-12">
                 {% include 'mainpage/navigations/nav2.html' %}
             </div>
-            <!-- Nav -->
-            <div class="col-md-12">
+            <!-- Navigation -->
+            <div class="col-12">
                 {% include 'mainpage/navigations/nav1.html' %}
             </div>
         </div>
     </header>
 </div>
-<br /><br />
 
-<main>
-    <div class="container-fluid">
-        <!-- START THE FEATURETTES -->
-        <hr class="my-4">
-        <div class="row featurette">
-            <div class="titlepage text-center">
-                <h2 class="featurette-heading">{{ sercategory.name|title }} Services</h2>
+<!-- Scroll to Top Button -->
+<button onclick="topFunction()" id="my12Btn" title="Go to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Main Body -->
+<main class="services-page-wrapper">
+    <div class="header-spacer"></div>
+    <div class="container">
+        
+        <!-- Back Link -->
+        <a href="{% url 'mainpage:all_service' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> View All Services
+        </a>
+
+        <!-- Hero Section -->
+        <div class="services-hero">
+            <div class="services-hero-content">
+                <h1>{{ sercategory.name|title }}</h1>
+                <p>Explore customized technological offerings, state of the art installations, and design practices in the {{ sercategory.name|lower }} division.</p>
             </div>
         </div>
 
-        {% for service in services %}
-        <hr class="my-4">
-        <div class="row featurette align-items-center">
-            <div class="col-md-7 order-md-2">
-                <h2 class="featurette-heading">{{ service.title|title }}</h2>
-                <p class="lead">{{ service.description1 }}</p>
-                <p>
-                    <a class="btn btn-primary btn-lg" href="{{ service.get_absolute_url }}">Learn more</a>
-                </p>
+        <!-- Dynamic Services Grid Section -->
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-icon-container">
+                    <img src="{{ service.icon.url }}" alt="{{ service.title }} icon" />
+                </div>
+                <h3 class="service-card-title">{{ service.title|title }}</h3>
+                <p class="service-card-desc">{{ service.description1|truncatewords:22 }}</p>
+                <div class="service-card-footer">
+                    <a class="btn-card-action" href="{{ service.get_absolute_url }}">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
-            <div class="col-md-5 order-md-1 text-center">
-                <img loading="lazy" class="img-fluid featurette-image mx-auto contain"
-                    alt="{{ service.title }} image" 
-                    style="width: 100%; max-width: 300px; height: auto;" 
-                    src="{{ service.icon.url }}" />
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No services found in this category. Check back later.</p>
             </div>
+            {% endfor %}
         </div>
-        {% endfor %}
-
-        <!-- /END THE FEATURETTES -->
     </div>
-    <!-- Footer -->
-    {% include 'mainpage/navigations/footer.html' %}
 </main>
 
-<!-- Custom CSS for Responsive Font Sizes -->
-<style>
-    .featurette-heading {
-        font-size: 2rem;
-    }
+<!-- Footer -->
+{% include 'mainpage/navigations/footer.html' %}
 
-    .lead {
-        font-size: 1.1rem;
-    }
+<!-- Scroll to Top Script -->
+<script>
+    // Show the button when the user scrolls down 20px from the top
+    window.onscroll = function() {scrollFunction()};
 
-    .btn-lg {
-        font-size: 1rem;
-    }
-
-    @media (max-width: 768px) {
-        .featurette-heading {
-            font-size: 1.5rem;
-        }
-
-        .lead {
-            font-size: 0.9rem;
-        }
-
-        .btn-lg {
-            font-size: 0.9rem;
+    function scrollFunction() {
+        let myBtn = document.getElementById("my12Btn");
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            myBtn.style.display = "flex";
+        } else {
+            myBtn.style.display = "none";
         }
     }
 
-    @media (max-width: 576px) {
-        .featurette-heading {
-            font-size: 1.2rem;
-        }
-
-        .lead {
-            font-size: 0.8rem;
-        }
-
-        .btn-lg {
-            font-size: 0.8rem;
-        }
+    // Scroll to the top of the page smoothly when the button is clicked
+    function topFunction() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     }
-</style>
+</script>
 {% endblock %}

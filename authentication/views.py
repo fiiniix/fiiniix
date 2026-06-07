@@ -50,7 +50,7 @@ class LoginView(View):
 						messages.success(request, 'Welcome,'+' ' + user.username+' '+'you are now logged in')
 						staff = get_object_or_404(User, email=email)
 						if staff.is_staff:
-						    return redirect('staffpage:staff_area')
+							return redirect('staffpage:staff_area')
 						return redirect('mainpage:home')
 					messages.error(request, 'Account is not active')
 					return render(request, 'authentications/forms/login.html')
@@ -79,17 +79,23 @@ class Reg(View):
 
 	def post(self, request):
 		if request.method == 'POST':
-			#user_form = UserForm(data=request.POST)
 			user_form = UserForm(request.POST)
-			username = request.POST['username']
-			first_name = request.POST['first_name']
-			last_name = request.POST['last_name']
-			email = request.POST['email']
-			password = request.POST['password']
+			username = request.POST.get('username', '').strip()
+			first_name = request.POST.get('first_name', '').strip()
+			last_name = request.POST.get('last_name', '').strip()
+			email = request.POST.get('email', '').strip()
+			password = request.POST.get('password', '')
+			phone_number = request.POST.get('phone_number', '').strip()
+			country = request.POST.get('country', '').strip()
+			state = request.POST.get('state', '').strip()
+			town_city = request.POST.get('town_city', '').strip()
+			address_line_1 = request.POST.get('address_line_1', '').strip()
 			err = {'form' :user_form}
 
 			context = {
 				'username':username, 'email':email, 'first_name':first_name, 'last_name':last_name, 'password':password,
+				'phone_number':phone_number, 'country':country, 'state':state,
+				'town_city':town_city, 'address_line_1':address_line_1,
 				}
 			if user_form.is_valid():
 				if not User.objects.filter(username = username).exists():
@@ -98,9 +104,12 @@ class Reg(View):
 							messages.error(request, 'password too short')
 							return render(request, 'authentications/forms/register.html', err)
 
-						user_data = User.objects.create_user(username=username, email=email, first_name=first_name, last_name=last_name)
+						user_data = User.objects.create_user(
+							username=username, email=email, first_name=first_name, last_name=last_name,
+							phone_number=phone_number or '', country=country or '',
+							state=state or '', town_city=town_city or '', address_line_1=address_line_1 or '',
+						)
 						user = user_data
-						#user.save()
 						otp = str(random.randint(100000, 999999))
 						user.otp = otp
 						user.set_password(password)
@@ -116,14 +125,11 @@ class Reg(View):
 
 						return redirect("authentication:verify_otp")
 
-						#messages.success(request, 'Account successfully created')
-						#return redirect('authentication:userlogin')
 					messages.error(request, 'e-mail taken')
 					return render(request, 'authentications/forms/register.html', err)
 				messages.error(request, 'user exist')
 				return render(request, 'authentications/forms/register.html', err)
 			return render(request, 'authentications/forms/register.html', err)
-			#return self.get(request, msg)
 
 
 # OTP Verification View

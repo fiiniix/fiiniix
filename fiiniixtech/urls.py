@@ -49,3 +49,10 @@ if settings.DEBUG:
 admin.site.index_title=" fiiniix tech. site "
 admin.site.site_header="fiiniixtech"
 admin.site.site_title= "fiiniixtech"
+
+# Restrict Django admin access to superusers only
+def _admin_has_permission(request):
+    user = getattr(request, 'user', None)
+    return bool(user and user.is_active and user.is_superuser)
+
+admin.site.has_permission = _admin_has_permission
